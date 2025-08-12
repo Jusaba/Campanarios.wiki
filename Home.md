@@ -156,19 +156,19 @@ El método Campanario.GetEstadoCampanario() devuelve el entero con estos bits.
 flowchart TD
   A[Encendido] --> B[Cargar configuración (EEPROM)]
   B --> C{IP válida a.b.c.d}
-  C -->|Sí| D[WiFi.config (IP/gw/máscara/DNS)]
-  C -->|No| E[DHCP]
+  C -- Sí --> D[WiFi.config (IP/gw/máscara/DNS)]
+  C -- No --> E[DHCP]
   D --> F[WiFi.begin]
   E --> F
   F --> G{Conectado}
-  G -->|Sí| H[RTC.begin (NTP) y ActualizaDNS]
-  G -->|No| I[Reintento o modo degradado]
+  G -- Sí --> H[RTC.begin (NTP) y ActualizaDNS]
+  G -- No --> I[Reintento o modo degradado]
   H --> J[Iniciar Servidor HTTP + WS]
   J --> K[Iniciar I2C esclavo 0x12]
   K --> L{Loop}
   L --> M{¿Secuencia activa?}
-  M -->|No| N[ChekearCuartos]
-  M -->|Sí| O[TestCampanadas]
+  M -- No --> N[ChekearCuartos]
+  M -- Sí --> O[TestCampanadas]
   N --> P[TestInternet y notificaciones]
   O --> P
   P --> L
@@ -179,13 +179,13 @@ flowchart TD
 ```mermaid
 flowchart LR
   A[Cada minuto] --> B{¿Cambio de minuto?}
-  B -->|No| A
-  B -->|Sí| C{min==0 o min==30}
-  C -->|No| A
-  C -->|Sí| D{¿Protección activa o horario nocturno?}
-  D -->|Sí| A
-  D -->|No| E[Generar toques (hora/media)]
-  E --> F[Notificar WS: REDIRECT:/Campanas.html]
+  B -- No --> A
+  B -- Sí --> C{min==0 o min==30}
+  C -- No --> A
+  C -- Sí --> D{¿Protección activa o horario nocturno?}
+  D -- Sí --> A
+  D -- No --> E[Generar toques (hora/media)]
+  E --> F[Notificar WS REDIRECT:/Campanas.html]
   F --> G[Actualizar DNS si hay internet]
   G --> A
 ```
@@ -196,14 +196,14 @@ flowchart LR
 flowchart TD
   A[Wire.onReceive] --> B[Leer código y opcional parámetro]
   B --> C{¿Petición? (6,7,10)}
-  C -->|Sí| D[Guardar requestI2C]
-  C -->|No| E[EjecutaSecuencia (difuntos/misa/stop/calefacción/protección/temporizador)]
+  C -- Sí --> D[Guardar requestI2C]
+  C -- No --> E[EjecutaSecuencia (difuntos/misa/stop/ calefacción/protección/temporizador)]
   E --> F[Notificar por WS según acción]
   D --> G[Wire.onRequest]
-  G --> H{requestI2C}
-  H -->|6| I[enviarEstadoI2C -> 1 byte]
-  H -->|7| J[enviarHoraI2C -> 4 bytes]
-  H -->|10| K[enviarFechaHoraI2C -> 8 bytes]
+  G --> H{RequestI2C}
+  H -- 6 --> I[enviarEstadoI2C -> 1 byte]
+  H -- 7 --> J[enviarHoraI2C -> 4 bytes]
+  H -- 10 --> K[enviarFechaHoraI2C -> 8 bytes]
   I --> L[Limpiar request]
   J --> L
   K --> L
@@ -217,12 +217,12 @@ sequenceDiagram
   participant ESP as ESP32 (Servidor WS)
   UI->>ESP: Conexión WS /ws
   UI->>ESP: "Misa" | "Difuntos" | "PARAR"
-  ESP-->>UI: "REDIRECT:/Campanas.html" o "REDIRECT:/index.html"
+  ESP-->>UI: "REDIRECT:/Campanas.html" o "/index.html"
   UI->>ESP: "CALEFACCION_ON:45" | "CALEFACCION_OFF"
   ESP-->>UI: "CALEFACCION:ON:45" / "CALEFACCION:OFF"
   UI->>ESP: "GET_CALEFACCION" | "GET_TIEMPOCALEFACCION" | "GET_CAMPANARIO"
   ESP-->>UI: "ESTADO_CALEFACCION:ON" / "TIEMPO_CALEFACCION:1234" / "ESTADO_CAMPANARIO:20"
-  ESP-->>UI: "CAMPANA:1", "CAMPANA:2", ...; al finalizar: "REDIRECT:/index.html"
+  ESP-->>UI: Durante secuencia → "CAMPANA:1", "CAMPANA:2", ... y al finalizar "REDIRECT:/index.html"
 ```
 
 
