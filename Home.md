@@ -1,4 +1,3 @@
-Welcome to the Campanarios wiki!
 # Campanario (ESP32) — Documentación técnica
 
 Este documento describe la arquitectura, los ficheros principales y los protocolos de comunicación (I2C y WebSocket) del proyecto Campanario. Sirve como guía para entender el funcionamiento y facilitar futuras modificaciones.
@@ -157,23 +156,24 @@ El método Campanario.GetEstadoCampanario() devuelve el entero con estos bits.
 flowchart TD
   A[Encendido] --> B[Cargar configuración (EEPROM)]
   B --> C{IP válida a.b.c.d}
-  C -->|Sí| D[WiFi.config (IP/gw/máscara/DNS)]
-  C -->|No| E[DHCP]
+  C -- Sí --> D[WiFi.config (IP/gw/máscara/DNS)]
+  C -- No --> E[DHCP]
   D --> F[WiFi.begin]
   E --> F
   F --> G{Conectado}
-  G -->|Sí| H[RTC.begin (NTP) y ActualizaDNS]
-  G -->|No| I[Reintento o modo degradado]
+  G -- Sí --> H[RTC.begin (NTP) y ActualizaDNS]
+  G -- No --> I[Reintento o modo degradado]
   H --> J[Iniciar Servidor HTTP + WS]
   J --> K[Iniciar I2C esclavo 0x12]
   K --> L{Loop}
   L --> M{¿Secuencia activa?}
-  M -->|No| N[ChekearCuartos]
-  M -->|Sí| O[TestCampanadas]
+  M -- No --> N[ChekearCuartos]
+  M -- Sí --> O[TestCampanadas]
   N --> P[TestInternet y notificaciones]
   O --> P
   P --> L
 ```
+
 ### Flujo ChekearCuartos (toques automáticos)
 
 ```mermaid
