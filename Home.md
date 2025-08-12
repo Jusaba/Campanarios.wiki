@@ -154,7 +154,7 @@ El método Campanario.GetEstadoCampanario() devuelve el entero con estos bits.
 
 ```mermaid
 flowchart TD
-  A[Encendido] --> B[Cargar configuración (EEPROM)]
+  A[Encendido] --> B["Cargar configuración (EEPROM)"]
   B --> C["IP válida a.b.c.d"]
   C -- Sí --> D["WiFi.config (IP/gw/máscara/DNS)"]
   C -- No --> E[DHCP]
