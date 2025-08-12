@@ -178,15 +178,15 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  A[Cada minuto] --> B{¿Cambio de minuto?}
+  A["Cada minuto"] --> B["¿Cambio de minuto?"]
   B -- No --> A
-  B -- Sí --> C{min==0 o min==30}
+  B -- Sí --> C["min == 0 o min == 30"]
   C -- No --> A
-  C -- Sí --> D{¿Protección activa o horario nocturno?}
+  C -- Sí --> D["¿Protección activa o horario nocturno?"]
   D -- Sí --> A
-  D -- No --> E[Generar toques (hora/media)]
-  E --> F[Notificar WS REDIRECT:/Campanas.html]
-  F --> G[Actualizar DNS si hay internet]
+  D -- No --> E["Generar toques (hora/media)"]
+  E --> F["Notificar WS → REDIRECT:/Campanas.html"]
+  F --> G["Actualizar DNS si hay internet"]
   G --> A
 ```
 
@@ -194,17 +194,17 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  A[Wire.onReceive] --> B[Leer código y opcional parámetro]
-  B --> C{¿Petición? (6,7,10)}
-  C -- Sí --> D[Guardar requestI2C]
-  C -- No --> E[EjecutaSecuencia (difuntos/misa/stop/ calefacción/protección/temporizador)]
-  E --> F[Notificar por WS según acción]
+  A[Wire.onReceive] --> B["Leer código y opcional parámetro"]
+  B --> C["¿Petición? (6,7,10)"]
+  C -- Sí --> D["Guardar requestI2C"]
+  C -- No --> E["EjecutaSecuencia (difuntos/misa/stop/calefacción/protección/temporizador)"]
+  E --> F["Notificar por WS según acción"]
   D --> G[Wire.onRequest]
-  G --> H{RequestI2C}
-  H -- 6 --> I[enviarEstadoI2C -> 1 byte]
-  H -- 7 --> J[enviarHoraI2C -> 4 bytes]
-  H -- 10 --> K[enviarFechaHoraI2C -> 8 bytes]
-  I --> L[Limpiar request]
+  G --> H[RequestI2C]
+  H -- 6 --> I["enviarEstadoI2C → 1 byte"]
+  H -- 7 --> J["enviarHoraI2C → 4 bytes"]
+  H -- 10 --> K["enviarFechaHoraI2C → 8 bytes"]
+  I --> L["Limpiar request"]
   J --> L
   K --> L
 ```
@@ -213,9 +213,9 @@ flowchart TD
 
 ```mermaid
 sequenceDiagram
-  participant UI as Navegador (UI)
-  participant ESP as ESP32 (Servidor WS)
-  UI->>ESP: Conexión WS /ws
+  participant UI as "Navegador (UI)"
+  participant ESP as "ESP32 (Servidor WS)"
+  UI->>ESP: "Conexión WS /ws"
   UI->>ESP: "Misa" | "Difuntos" | "PARAR"
   ESP-->>UI: "REDIRECT:/Campanas.html" o "/index.html"
   UI->>ESP: "CALEFACCION_ON:45" | "CALEFACCION_OFF"
