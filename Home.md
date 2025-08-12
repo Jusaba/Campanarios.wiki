@@ -155,21 +155,21 @@ El método Campanario.GetEstadoCampanario() devuelve el entero con estos bits.
 ```mermaid
 flowchart TD
   A[Encendido] --> B[Cargar configuración (EEPROM)]
-  B --> C{IP válida a.b.c.d}
-  C -- Sí --> D[WiFi.config (IP/gw/máscara/DNS)]
+  B --> C["IP válida a.b.c.d"]
+  C -- Sí --> D["WiFi.config (IP/gw/máscara/DNS)"]
   C -- No --> E[DHCP]
   D --> F[WiFi.begin]
   E --> F
-  F --> G{Conectado}
-  G -- Sí --> H[RTC.begin (NTP) y ActualizaDNS]
-  G -- No --> I[Reintento o modo degradado]
-  H --> J[Iniciar Servidor HTTP + WS]
-  J --> K[Iniciar I2C esclavo 0x12]
-  K --> L{Loop}
-  L --> M{¿Secuencia activa?}
+  F --> G["¿Conectado?"]
+  G -- Sí --> H["RTC.begin (NTP) y ActualizaDNS"]
+  G -- No --> I["Reintento o modo degradado"]
+  H --> J["Iniciar Servidor HTTP + WS"]
+  J --> K["Iniciar I2C esclavo 0x12"]
+  K --> L[Loop]
+  L --> M["¿Secuencia activa?"]
   M -- No --> N[ChekearCuartos]
   M -- Sí --> O[TestCampanadas]
-  N --> P[TestInternet y notificaciones]
+  N --> P["TestInternet y notificaciones"]
   O --> P
   P --> L
 ```
