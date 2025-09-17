@@ -1,31 +1,29 @@
-# 🔨 Módulo de Acciones (`Acciones.h` / `Acciones.cpp`)
+# 🔨 Módulo: Acciones (`Acciones.h` / `Acciones.cpp`)
 
 Este módulo define las funciones que pueden ser ejecutadas por las alarmas programadas. Cada acción representa una operación concreta del campanario, como tocar campanas, ejecutar secuencias o realizar tareas de mantenimiento.
 
 ---
 
-## 🧩 Funciones principales
+## 🧩 Funciones disponibles
 
-| Función               | Descripción                                                                 |
-|----------------------|------------------------------------------------------------------------------|
-| `accionSecuencia()`  | Ejecuta una secuencia de campanadas identificada por su ID. Verifica si el campanario está ocupado antes de iniciar. |
+| 🧠 Función            | 📄 Descripción                                                                 |
+|----------------------|--------------------------------------------------------------------------------|
+| `accionSecuencia()`  | Ejecuta una secuencia de campanadas según su ID. Verifica si el campanario está ocupado. |
 | `accionTocaHora()`   | Toca el número de campanadas correspondiente a la hora actual. Respeta el horario nocturno. |
 | `accionTocaMedia()`  | Toca una sola campanada para indicar la media hora. También respeta el horario nocturno. |
-| `SincronizaNTP()`     | Sincroniza el reloj del sistema con servidores NTP. Se ejecuta siempre si hay conexión a internet. |
+| `SincronizaNTP()`    | Sincroniza el reloj del sistema con servidores NTP si hay conexión a internet. |
 
 ---
 
-## 🔒 Verificaciones inteligentes
+## 🔒 Seguridad y condiciones
 
-- **Estado del campanario**: Las funciones de campanadas no se ejecutan si el campanario está ocupado.
-- **Horario nocturno**: `accionTocaHora()` y `accionTocaMedia()` respetan las horas de silencio configuradas.
-- **Conectividad**: `SincronizaNTP()` solo se ejecuta si hay conexión a internet.
+- ✅ Verifica si el campanario está ocupado antes de ejecutar una acción.
+- 🌙 Respeta el horario nocturno para evitar toques fuera de horario.
+- 🌐 Comprueba la conectividad antes de sincronizar con NTP.
 
 ---
 
-## 🔗 Integración con Alarmas
-
-Estas funciones están diseñadas para ser usadas como callbacks en el sistema de alarmas. Por ejemplo:
+## 🔗 Ejemplo de integración con Alarmas
 
 ```cpp
 // Misa dominical
@@ -37,13 +35,15 @@ addExternal0(DOW_TODOS, ALARMA_WILDCARD, 0, 0, accionTocaHora);
 // Sincronización diaria
 addExternal0(DOW_TODOS, 12, 2, 0, SincronizaNTP);
 
----
 
-## 📐 Arquitectura modular
 
+📐 Arquitectura modular
 Este módulo sigue una arquitectura desacoplada y extensible:
 
-- Las acciones están definidas como funciones independientes, lo que permite invocarlas tanto desde alarmas como desde interfaces externas (por ejemplo, servidor web).
-- Las funciones de mantenimiento (como sincronización NTP) no interfieren con las secuencias de campanadas.
-- El sistema está preparado para incorporar nuevas acciones sin modificar el núcleo del sistema, facilitando la evolución del proyecto.
-- La lógica de verificación (estado del campanario, horario nocturno, conectividad) está integrada en cada acción, lo que garantiza robustez y evita conflictos.
+🔧 Las acciones son funciones independientes, invocables desde alarmas o interfaces externas.
+
+🧼 Las tareas de mantenimiento no interfieren con las secuencias de campanadas.
+
+🧱 Se pueden añadir nuevas acciones sin modificar el núcleo del sistema.
+
+🛡️ La lógica de verificación está integrada en cada acción para garantizar robustez.

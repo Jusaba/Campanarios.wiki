@@ -1,13 +1,13 @@
-# ⏰ Módulo de Alarmas (`Alarmas.h` / `Alarmas.cpp`)
+# ⏰ Módulo: Alarmas (`Alarmas.h` / `Alarmas.cpp`)
 
 Este módulo gestiona alarmas programadas que disparan acciones en función de la hora, el día de la semana y otros criterios. Es el núcleo del sistema de automatización del campanario.
 
 ---
 
-## 📦 Funcionalidad principal
+## 🧩 Funciones disponibles
 
-| Método                  | Descripción                                                                 |
-|------------------------|------------------------------------------------------------------------------|
+| 🧠 Método              | 📄 Descripción                                                                 |
+|------------------------|--------------------------------------------------------------------------------|
 | `begin()`              | Inicializa el sistema de alarmas, con opción de cargar configuración por defecto. |
 | `add()`                | Añade una alarma que ejecuta un método miembro de una clase.                 |
 | `addExternal()`        | Añade una alarma que ejecuta una función externa con parámetro.             |
@@ -25,21 +25,21 @@ Este módulo gestiona alarmas programadas que disparan acciones en función de l
 
 ## 🔄 Tipos de alarmas soportadas
 
-- **Fijas**: Hora y minuto específicos.
-- **Wildcard**: Se ejecutan en cualquier hora o minuto.
-- **Intervalos**: Repetición cada X minutos desde un punto de anclaje.
+- 🕒 **Fijas**: Hora y minuto específicos.
+- 🎯 **Wildcard**: Se ejecutan en cualquier hora o minuto.
+- 🔁 **Intervalos**: Repetición cada X minutos desde un punto de anclaje.
 
 ---
 
-## 🧠 Lógica de ejecución
+## 🔒 Seguridad y condiciones
 
-- Se evita la ejecución duplicada mediante cache temporal (`ultimoDiaAno`, `ultimoMinuto`, `ultimaEjecucion`).
-- Se verifica el estado del campanario antes de ejecutar (`Campanario.GetEstadoSecuencia()`).
-- Se limita el número de alarmas simultáneas a 16 (`MAX_ALARMAS`).
+- ✅ Prevención de duplicados mediante cache temporal (`ultimoDiaAno`, `ultimoMinuto`, `ultimaEjecucion`).
+- 🛑 Verificación del estado del campanario para evitar conflictos (`Campanario.GetEstadoSecuencia()`).
+- 📊 Límite de 16 alarmas simultáneas (`MAX_ALARMAS`).
 
 ---
 
-## 🔧 Ejemplo de uso
+## 🔗 Ejemplo de uso
 
 ```cpp
 AlarmScheduler alarmas;
@@ -52,3 +52,14 @@ void loop() {
     alarmas.check();     // Verifica alarmas cada segundo
     delay(1000);
 }
+
+📐 Arquitectura modular
+Este módulo está diseñado para ser el motor de planificación del sistema:
+
+🔧 Las alarmas pueden ejecutar funciones internas o externas, con o sin parámetros.
+
+🧱 Se integra con el módulo de acciones para ejecutar comportamientos concretos.
+
+🧼 La lógica de verificación evita duplicados y conflictos de ejecución.
+
+🛠️ Permite añadir alarmas dinámicamente o cargar una configuración por defecto.
