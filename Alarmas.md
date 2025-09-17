@@ -1,45 +1,116 @@
 # ⏰ Módulo: Alarmas (`Alarmas.h` / `Alarmas.cpp`)
 
-Este módulo gestiona alarmas programadas que disparan acciones en función de la hora, el día de la semana y otros criterios. Es el núcleo del sistema de automatización del campanario.
+Este módulo gestiona la planificación y ejecución de alarmas programadas. Permite definir acciones que se disparan en momentos específicos del día o en intervalos regulares.
 
 ---
 
-## 🧩 Funciones disponibles
+## 📘 Descripción general
 
-| 🧠 Método              | 📄 Descripción                                                                 |
-|------------------------|--------------------------------------------------------------------------------|
-| `begin()`              | Inicializa el sistema de alarmas, con opción de cargar configuración por defecto. |
-| `add()`                | Añade una alarma que ejecuta un método miembro de una clase.                 |
-| `addExternal()`        | Añade una alarma que ejecuta una función externa con parámetro.             |
-| `addExternal0()`       | Añade una alarma que ejecuta una función externa sin parámetros.            |
-| `check()`              | Verifica y ejecuta las alarmas activas según la hora actual.                |
-| `disable()` / `enable()` | Desactiva o reactiva alarmas específicas.                                 |
-| `clear()`              | Elimina todas las alarmas del sistema.                                      |
-| `count()`              | Devuelve el número actual de alarmas registradas.                           |
-| `get()`                | Acceso de solo lectura a una alarma específica.                             |
-| `esHorarioNocturno()`  | Determina si la hora actual está dentro del horario nocturno.               |
-| `initDefaults()`       | Carga alarmas predeterminadas como misas, toques horarios y sincronizaciones. |
-| `mascaraDesdeDiaSemana()` | Convierte día de semana a máscara de bits para comparación.            |
+El sistema de alarmas permite:
+
+- Programar eventos por día de la semana, hora y minuto.
+- Ejecutar funciones miembro o externas.
+- Controlar el estado de ejecución para evitar duplicados.
+- Cargar alarmas por defecto (misas, toques horarios, sincronizaciones).
 
 ---
 
-## 🔄 Tipos de alarmas soportadas
+## 📚 API pública
 
-- 🕒 **Fijas**: Hora y minuto específicos.
-- 🎯 **Wildcard**: Se ejecutan en cualquier hora o minuto.
-- 🔁 **Intervalos**: Repetición cada X minutos desde un punto de anclaje.
+### `void begin(bool cargarPorDefecto = false)`
 
----
-
-## 🔒 Seguridad y condiciones
-
-- ✅ Prevención de duplicados mediante cache temporal (`ultimoDiaAno`, `ultimoMinuto`, `ultimaEjecucion`).
-- 🛑 Verificación del estado del campanario para evitar conflictos (`Campanario.GetEstadoSecuencia()`).
-- 📊 Límite de 16 alarmas simultáneas (`MAX_ALARMAS`).
+Inicializa el sistema de alarmas.  
+- **Parámetros**:  
+  - `cargarPorDefecto`: Si es `true`, se cargan las alarmas predefinidas.  
+- **Uso típico**: Se llama en `setup()`.
 
 ---
 
-## 🔗 Ejemplo de uso
+### `bool add(uint8_t diaSemana, uint8_t hora, uint8_t minuto, uint8_t intervalo, void* objeto, void (*funcion)(void*), void* parametro)`
+
+Añade una alarma que ejecuta una función miembro con parámetro.  
+- **Parámetros**:  
+  - `diaSemana`: Día de la semana (`DOW_LUNES`, `DOW_TODOS`, etc.).  
+  - `hora`, `minuto`: Momento de ejecución.  
+  - `intervalo`: Repetición en minutos.  
+  - `objeto`: Puntero al objeto.  
+  - `funcion`: Función a ejecutar.  
+  - `parametro`: Parámetro para la función.  
+- **Retorno**: `true` si se añadió correctamente.
+
+---
+
+### `bool addExternal(...)`  
+### `bool addExternal0(...)`
+
+Variantes para funciones externas con o sin parámetros.  
+- Permiten ejecutar funciones globales desde las alarmas.
+
+---
+
+### `void check()`
+
+Verifica si alguna alarma debe ejecutarse en el momento actual.  
+- Se recomienda llamar cada segundo desde el `loop()`.
+
+---
+
+### `void disable(uint8_t index)`  
+### `void enable(uint8_t index)`
+
+Activa o desactiva una alarma específica por índice.
+
+---
+
+### `void clear()`
+
+Elimina todas las alarmas registradas.
+
+---
+
+### `uint8_t count()`
+
+Devuelve el número de alarmas activas.
+
+---
+
+### `const Alarma* get(uint8_t index)`
+
+Acceso de solo lectura a una alarma específica.
+
+---
+
+### `bool esHorarioNocturno(uint8_t hora, uint8_t minuto)`
+
+Determina si la hora está dentro del horario nocturno configurado.
+
+---
+
+### `void initDefaults()`
+
+Carga las alarmas predeterminadas del sistema:
+- Misas dominicales.
+- Toques horarios y medias horas.
+- Sincronización NTP.
+- Actualización DNS.
+
+---
+
+### `uint8_t mascaraDesdeDiaSemana(uint8_t diaSemana)`
+
+Convierte el día de la semana en una máscara de bits para comparación.
+
+---
+
+## 🧠 Consideraciones internas
+
+- Se evita la ejecución duplicada mediante cache (`ultimoDiaAno`, `ultimoMinuto`, `ultimaEjecucion`).
+- Se limita el número de alarmas simultáneas (`MAX_ALARMAS = 16`).
+- Se integra con el módulo `Acciones` para ejecutar comportamientos concretos.
+
+---
+
+## 🧪 Ejemplo de uso
 
 ```cpp
 AlarmScheduler alarmas;
@@ -52,14 +123,3 @@ void loop() {
     alarmas.check();     // Verifica alarmas cada segundo
     delay(1000);
 }
-
-📐 Arquitectura modular
-Este módulo está diseñado para ser el motor de planificación del sistema:
-
-🔧 Las alarmas pueden ejecutar funciones internas o externas, con o sin parámetros.
-
-🧱 Se integra con el módulo de acciones para ejecutar comportamientos concretos.
-
-🧼 La lógica de verificación evita duplicados y conflictos de ejecución.
-
-🛠️ Permite añadir alarmas dinámicamente o cargar una configuración por defecto.
