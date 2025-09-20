@@ -22,20 +22,15 @@ Este módulo define funciones que pueden ser invocadas por alarmas, comandos I2C
 
 ## 🔧 Funciones definidas
 
-### 🔔 `accionSecuencia(uint16_t seqId)`
+## 🔧 Funciones definidas
 
-Ejecuta una secuencia de campanadas si el campanario está libre.
+| Función               | Descripción técnica                                 |
+|-----------------------|-----------------------------------------------------|
+| `accionSecuencia()`   | Ejecuta una secuencia específica de campanadas      |
+| `accionTocaHora()`    | Ejecuta el toque de hora sin cuartos                |
+| `accionTocaMedia()`   | Ejecuta el toque de media hora                      |
+| `SincronizaNTP()`     | Sincroniza el reloj del sistema con el servidor NTP |
 
-```cpp
-void accionSecuencia(uint16_t seqId) {
-  if (Campanario.GetEstadoSecuencia()) {
-    DBG_ACCIONES_PRINTF("Secuencia %u bloqueada - campanario ocupado", seqId);
-    return;
-  }
-  EjecutaSecuencia(seqId);
-  DBG_ACCIONES_PRINTF("Secuencia %u ejecutada", seqId);
-}
-```
 
 ## 📚 Dependencias principales
 
@@ -68,3 +63,9 @@ Solo actualiza DNS si hay conexión (hayInternet())
 ## ✅ Resumen 
 
 El módulo Acciones encapsula funciones que pueden ser invocadas por alarmas, comandos remotos o eventos internos. Su diseño modular permite ejecutar eventos con seguridad, respetando el estado del sistema y las condiciones horarias.
+
+## 👤 Autor
+
+Julian Salas Bartolomé
+
+Versión: 2.0 (14/09/2025)
