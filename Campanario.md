@@ -312,3 +312,9 @@ if (comando == "Procesion") {
 🔄 El módulo Campanario actúa como núcleo coordinador: recibe comandos desde WebSocket, responde a solicitudes I2C, consulta la hora desde RTC y controla la calefacción. 🧩 Todos los módulos dependen de Configuracion.h para constantes, flags y parámetros compartidos.
 
 El módulo Campanario es el núcleo funcional del sistema, coordinando campanas, horarios y calefacción. Su diseño modular y orientado a eventos permite integrarlo fácilmente con alarmas, WebSocket, I2C y otros módulos.
+
+## 👤 Autor
+
+Julian Salas Bartolomé
+
+Versión: 2.0 (14/09/2025)
