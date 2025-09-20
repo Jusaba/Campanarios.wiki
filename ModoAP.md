@@ -92,6 +92,7 @@ El contenido se envía por POST a /guardar, donde se valida y almacena en config
 | `Servidor.h`        | Servidor web asíncrono (`server.on(...)`)                       |
 | `ConexionWifi.h`    | Verificación de conectividad (`hayInternet()`)                  |
 | `Configuracion.h`   | Parámetros de red y constantes del sistema                      |
+| `Debug.h`           | Sistema de logging modular (`DBG_AP_*`)                        |
 | `EEPROM.h`          | Lectura y escritura de configuración persistente                |
 
 

@@ -35,13 +35,14 @@ Este módulo define funciones que pueden ser invocadas por alarmas, comandos I2C
 ## 📚 Dependencias principales
 
 | Archivo             | Propósito técnico                                               |
-|---------------------|------------------------------------------------------------------|
+|---------------------|-----------------------------------------------------------------|
 | `Auxiliar.h`        | Función `EjecutaSecuencia` y acceso a `Campanario`              |
 | `Campanario.h`      | Control de estado y ejecución de toques                         |
 | `Servidor.h`        | Comunicación WebSocket con frontend (`ws.textAll`)              |
 | `DNSServicio.h`     | Actualización DNS si hay conexión                               |
 | `ConexionWifi.h`    | Verificación de conectividad (`hayInternet()`)                  |
 | `Configuracion.h`   | Parámetros de horario nocturno (`NOCHE_INICIO_HORA`, etc.)      |
+| `Debug.h`           | Sistema de logging modular (`DBG_ACCIONES_*`)                   |
 
 
 ## 🧪 Ejemplo de uso desde alarmas

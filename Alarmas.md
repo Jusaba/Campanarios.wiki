@@ -136,7 +136,7 @@ Alarmas.addExternal(DOW_DOMINGO, 11, 25, 0, &accionSecuencia, Config::States::I2
 
 ## 📚 Dependencias principales
 
-| Archivo           | Propósito técnico                                               |
+| Archivo           | Propósito técnico                                                |
 |-------------------|------------------------------------------------------------------|
 | `time.h`          | Funciones de tiempo del sistema (`getLocalTime`, `time_t`)       |
 | `Configuracion.h` | Estados, constantes temporales y configuración                   |
