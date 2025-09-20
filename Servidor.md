@@ -75,11 +75,12 @@ Este módulo inicia el servidor web en el puerto 80, configura rutas protegidas 
 
 ## 📚 Dependencias principales
 
-| Archivo           | Propósito técnico                                                  |
-|-------------------|----------------------------------------------------------------------|
+| Archivo           | Propósito técnico                                                   |
+|-------------------|---------------------------------------------------------------------|
 | `Servidor.h`      | Declaraciones del servidor y WebSocket                              |
 | `Campanario.h`    | Control de secuencias y calefacción                                 |
 | `Configuracion.h` | Estados y parámetros del sistema                                    |
+| `Debug.h`           | Sistema de logging modular (`DBG_DBG_SRV_*`)                      |
 | `SPIFFS.h`        | Servido de archivos HTML desde sistema de archivos                  |
 | `HTTPClient.h`    | Verificación de conexión a Internet (`hayInternet()`)               |
 
