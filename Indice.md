@@ -1,0 +1,2 @@
+- [🧭 Descripción general del sistema](Descripcion)
+- [🔌 Hardware Recomendado](Hardware)
