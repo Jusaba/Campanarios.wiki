@@ -59,6 +59,7 @@ Esta clase gestiona el conjunto de alarmas activas, verifica su activación y ej
 
 ## Métodos públicos
 
+```cpp
 bool begin(bool cargarPorDefecto = true);
 void check();
 uint8_t add(...);           // Añade alarma con método miembro
@@ -71,28 +72,51 @@ uint8_t count() const;
 const Alarm* get(uint8_t idx) const;
 bool esHorarioNocturno() const;
 
+```
+
 ## Métodos privados
 
+```cpp
 static uint8_t mascaraDesdeDiaSemana(int diaSemana);
 void initDefaults();
+
+```
 
 ## 🔍 Lógica interna de ejecución (check())
 
 La función check() se ejecuta en cada ciclo del loop() principal. Verifica si alguna alarma debe activarse en función del tiempo actual y del estado del sistema.
 
-[Inicio de loop]
-   ↓
-[Obtener hora actual del RTC]
-   ↓
-[Recorrer todas las alarmas habilitadas]
-   ↓
-[Verificar coincidencia de día, hora y minuto]
-   ↓
-[Aplicar lógica de prevención de duplicados]
-   ↓
-[Ejecutar acción correspondiente]
-   ↓
-[Actualizar cache de ejecución]
+## 🔄 Flujo de ejecución de alarmas
+
+```text
+           ┌────────────────────┐
+           │   Inicio de loop   │
+           └────────────────────┘
+                    ↓
+           ┌────────────────────────────┐
+           │ Obtener hora actual del RTC│
+           └────────────────────────────┘
+                    ↓
+           ┌────────────────────────────────────────┐
+           │ Recorrer todas las alarmas habilitadas │
+           └────────────────────────────────────────┘
+                    ↓
+           ┌──────────────────────────────────────────────┐
+           │ Verificar coincidencia de día, hora y minuto │
+           └──────────────────────────────────────────────┘
+                    ↓
+           ┌────────────────────────────────────────────┐
+           │ Aplicar lógica de prevención de duplicados │
+           └────────────────────────────────────────────┘
+                    ↓
+           ┌────────────────────────────┐
+           │ Ejecutar acción correspondiente │
+           └────────────────────────────┘
+                    ↓
+           ┌────────────────────────────┐
+           │ Actualizar cache de ejecución │
+           └────────────────────────────┘
+```
 
 Se usa getLocalTime() para obtener la hora actual.
 
@@ -105,16 +129,21 @@ Se ejecuta la acción correspondiente según el tipo definido en la estructura A
 ## 🧪 Ejemplo de uso
 Estas líneas añaden dos alarmas para misa dominical, ejecutando una secuencia específica:
 
+```cpp
 Alarmas.addExternal(DOW_DOMINGO, 11, 05, 0, &accionSecuencia, Config::States::I2CState::MISA);
 Alarmas.addExternal(DOW_DOMINGO, 11, 25, 0, &accionSecuencia, Config::States::I2CState::MISA);
+```
 
-## 📚 Dependencias
-Archivo	Propósito técnico
-time.h	Funciones de tiempo del sistema (getLocalTime, time_t)
-Configuracion.h	Estados, constantes temporales y configuración
-Acciones.h	Funciones de acción predefinidas del sistema
-Debug.h	Sistema de logging modular (DBG_ALM_*)
-Auxiliar.h	Objeto Campanario y variables globales (implícito)
+## 📚 Dependencias principales
+
+| Archivo           | Propósito técnico                                               |
+|-------------------|------------------------------------------------------------------|
+| `time.h`          | Funciones de tiempo del sistema (`getLocalTime`, `time_t`)       |
+| `Configuracion.h` | Estados, constantes temporales y configuración                   |
+| `Acciones.h`      | Funciones de acción predefinidas del sistema                     |
+| `Debug.h`         | Sistema de logging modular (`DBG_ALM_*`)                         |
+| `Auxiliar.h`      | Objeto `Campanario` y variables globales (implícito)             |
+
 
 ## ⚠️ Limitaciones
 
