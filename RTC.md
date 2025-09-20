@@ -61,7 +61,7 @@ Este módulo se encarga de sincronizar el reloj interno del ESP32 con servidores
 | `RTC.h`           | Declaraciones del módulo RTC y constantes de configuración          |
 | `time.h`          | Funciones de tiempo (`getLocalTime`, `tm`, `time_t`)                |
 | `Configuracion.h` | Constantes como `NTP_SERVER1`, `GMT_OFFSET_SEC`, `DAYLIGHT_OFFSET_SEC` |
-| `Debug.h`         | Trazas de depuración (`DBG_RTC`, `DBG_RTC_PRINT`)                   |
+| `Debug.h`         | Trazas de depuración (`DBG_RTC_*`)                   |
 
 ## 🛡️ Validaciones implementadas
 
