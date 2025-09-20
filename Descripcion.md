@@ -1,3 +1,66 @@
+# 🛎️ Introducción al sistema de Campanario Inteligente
+
+El **Campanario Inteligente** es un sistema embebido diseñado para controlar de forma automatizada las campanas y la calefacción de un campanario físico. Utiliza relés para activar los periféricos (campanas y calefacción), y puede recibir órdenes tanto desde un mando físico como desde una interfaz web.
+
+---
+
+## ⚙️ ¿Cómo funciona?
+
+El sistema se basa en un microcontrolador ESP32 que actúa como **unidad central**, ejecutando las acciones físicas y gestionando el estado del sistema. Este ESP32 puede recibir comandos desde dos vías:
+
+- 🧭 **Mando físico I2C**: un dispositivo maestro (como un M5Dial) que envía comandos y recibe estados por comunicación I2C.
+- 🌐 **Interfaz web**: mediante WebSocket, se pueden enviar comandos desde un navegador o servidor remoto.
+
+---
+
+## 🔌 Periféricos controlados
+
+- 🔔 **Campanas**: activadas mediante relés, permiten ejecutar secuencias programadas (difuntos, misa, fiesta, hora, cuartos…).
+- 🔥 **Calefacción**: también controlada por relé, con temporización automática y estado consultable.
+
+---
+
+## 🧠 Lógica del sistema
+
+El ESP32 interpreta los comandos recibidos, actualiza su estado interno y ejecuta las acciones correspondientes. Además, mantiene sincronización horaria mediante NTP y puede actualizar su dominio dinámico si cambia la IP.
+
+---
+
+## 📡 Diagrama general del sistema
+
+```text
+   ┌─────────────────────┐    I2C     ┌─────────────────────┐
+   │   DialCampanario    │◄──────────►│   Campanarios.ino   │
+   │   (M5Dial Master)   │            │   (ESP32 Slave)     │
+   │                     │            │                     │
+   │ • Control físico    │            │ • Control relés     │
+   │ • Menús M5Dial      │            │ • WebSocket server  │
+   │ • Envía comandos    │            │ • Recibe comandos   │
+   │ • Recibe estados    │            │ • Ejecuta acciones  │
+   └─────────────────────┘            └─────────────────────┘
+                                              │
+                                    WebSocket │
+                                              ▼
+                                    ┌─────────────────────┐
+                                    │     Frontend Web    │
+                                    │   /data/Campanas.js │
+                                    │   /data/index.html  │
+                                    └─────────────────────┘
+
+## 🧩 Características destacadas
+Modular y extensible: se pueden añadir nuevas secuencias o periféricos fácilmente.
+
+Control dual: físico (I2C) y remoto (WebSocket).
+
+Estado interno trazable mediante bits de control.
+
+Integración con RTC, DNS dinámico y alarmas externas.
+
+---
+
+Este sistema combina automatización, control físico y conectividad web para ofrecer una solución robusta y escalable en entornos reales.
+
+
 # 🧠 Campanarios.ino — Núcleo del sistema
 
 > 📍 **Archivo principal del sistema de control del campanario electrónico basado en ESP32.**  
