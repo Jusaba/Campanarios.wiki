@@ -109,13 +109,13 @@ La función check() se ejecuta en cada ciclo del loop() principal. Verifica si a
            │ Aplicar lógica de prevención de duplicados │
            └────────────────────────────────────────────┘
                     ↓
-           ┌────────────────────────────┐
+           ┌─────────────────────────────────┐
            │ Ejecutar acción correspondiente │
-           └────────────────────────────┘
+           └─────────────────────────────────┘
                     ↓
-           ┌────────────────────────────┐
+           ┌───────────────────────────────┐
            │ Actualizar cache de ejecución │
-           └────────────────────────────┘
+           └───────────────────────────────┘
 ```
 
 Se usa getLocalTime() para obtener la hora actual.
