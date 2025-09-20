@@ -60,12 +60,33 @@ Este módulo configura el ESP32 como esclavo I2C, recibe comandos desde un maest
 
 ## 📡 Solicitudes I2C soportadas
 
+Para diferenciar si se recibe comando o request, en la funcion **RecibirSecuencia()** se disdrimaina según la siguiente lógica
+
+```cpp
+        // Si es una solicitud de información, guardar la petición
+        if (secuenciaI2C == Config::States::CAMPANARIO || secuenciaI2C == Config::States::HORA || 
+        secuenciaI2C == Config::States::FECHA_HORA || secuenciaI2C == Config::States::FECHA_HORA_O_TEMPORIZACION) {
+            requestI2C = secuenciaI2C;
+            secuenciaI2C = 0;                       // Resetea para evitar ejecución como comando
+            DBG_I2C_REQ("I2CServicio -> Solicitud request: " + String(requestI2C));
+        }else{
+            DBG_I2C_SEQ("I2CServicio -> Secuencia recibida por I2C: " + String(secuenciaI2C));
+            if (numBytes == 2) {
+                DBG_I2C_SEQ("I2CServicio -> Parametro recibido por I2C: " + String(ParametroI2C));
+            }
+        }
+```
+
+Las solicitudes  soportadas actualmente son las siguientes:
+
 | Código recibido                             | Acción ejecutada                                      |
 |---------------------------------------------|--------------------------------------------------------|
 | `Config::States::CAMPANARIO`                | Devuelve estado del campanario                        |
 | `Config::States::HORA`                      | Devuelve hora actual                                  |
 | `Config::States::FECHA_HORA`                | Devuelve fecha y hora actuales                        |
 | `Config::States::FECHA_HORA_O_TEMPORIZACION`| Devuelve fecha/hora o temporización según estado      |
+
+
 
 ## 📚 Dependencias principales
 
