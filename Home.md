@@ -8,11 +8,11 @@ Bienvenido a la documentación técnica del sistema de automatización de campan
 
 ### 📘 Descripción general del sistema
 
-- [🧭 Descripción general del sistema](Descripcion.md)
+- [🧭 Descripción general del sistema](Descripcion)
 - 
 ### 🔧 Módulos
 
-- [⏰ Alarmas (`Alarmas.h` / `Alarmas.cpp`)](Alarmas.md)
+- [⏰ Alarmas (`Alarmas.h` / `Alarmas.cpp`)](Alarmas)
 - [🔨 Acciones (`Acciones.h` / `Acciones.cpp`)](Acciones.md)
 
 ---
