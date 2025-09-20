@@ -142,7 +142,7 @@ Alarmas.addExternal(DOW_DOMINGO, 11, 25, 0, &accionSecuencia, Config::States::I2
 | `Configuracion.h` | Estados, constantes temporales y configuración                   |
 | `Acciones.h`      | Funciones de acción predefinidas del sistema                     |
 | `Debug.h`         | Sistema de logging modular (`DBG_ALM_*`)                         |
-| `Auxiliar.h`      | Objeto `Campanario` y variables globales (implícito)             |
+
 
 
 ## ⚠️ Limitaciones
