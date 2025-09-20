@@ -77,11 +77,13 @@ Este módulo se encarga de sincronizar el reloj interno del ESP32 con servidores
 
 ## 🧪 Ejemplo de uso
 
-cpp
+``` cpp
+
 RTC::begin("pool.ntp.org", 3600, 0, 10000); // Sincroniza con un servidor NTP
 if (RTC::isNtpSync()) {
   Serial.println(RTC::getTimeStr());       // Muestra la hora sincronizada
 }
+```
 
 ## ✅ Resumen
 
