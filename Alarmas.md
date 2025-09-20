@@ -1,125 +1,143 @@
-# ⏰ Módulo: Alarmas (`Alarmas.h` / `Alarmas.cpp`)
+# ⏰ Alarmas — Programación de eventos automáticos
 
-Este módulo gestiona la planificación y ejecución de alarmas programadas. Permite definir acciones que se disparan en momentos específicos del día o en intervalos regulares.
-
----
-
-## 📘 Descripción general
-
-El sistema de alarmas permite:
-
-- Programar eventos por día de la semana, hora y minuto.
-- Ejecutar funciones miembro o externas.
-- Controlar el estado de ejecución para evitar duplicados.
-- Cargar alarmas por defecto (misas, toques horarios, sincronizaciones).
+> 📍 **Sistema completo de alarmas programables para ejecutar acciones en horarios predeterminados.**  
+> Soporta horarios fijos, comodines (`*`), intervalos y múltiples tipos de acciones, con prevención de duplicados y sincronización NTP.
 
 ---
 
-## 📚 API pública
+## 📦 Funcionalidades principales
 
-### `void begin(bool cargarPorDefecto = false)`
+Este módulo permite definir y gestionar alarmas que se activan en momentos específicos o bajo condiciones temporales flexibles. Las alarmas pueden ejecutar acciones internas o externas, y están diseñadas para evitar duplicaciones y solapamientos.
 
-Inicializa el sistema de alarmas.  
-- **Parámetros**:  
-  - `cargarPorDefecto`: Si es `true`, se cargan las alarmas predefinidas.  
-- **Uso típico**: Se llama en `setup()`.
-
----
-
-### `bool add(uint8_t diaSemana, uint8_t hora, uint8_t minuto, uint8_t intervalo, void* objeto, void (*funcion)(void*), void* parametro)`
-
-Añade una alarma que ejecuta una función miembro con parámetro.  
-- **Parámetros**:  
-  - `diaSemana`: Día de la semana (`DOW_LUNES`, `DOW_TODOS`, etc.).  
-  - `hora`, `minuto`: Momento de ejecución.  
-  - `intervalo`: Repetición en minutos.  
-  - `objeto`: Puntero al objeto.  
-  - `funcion`: Función a ejecutar.  
-  - `parametro`: Parámetro para la función.  
-- **Retorno**: `true` si se añadió correctamente.
+- 🗓️ Máscara de días de la semana (Domingo a Sábado)
+- 🕒 Horarios fijos y comodines (`*`)
+- 🔁 Alarmas de intervalo cada X minutos
+- 🧠 Tres tipos de acciones:
+  - Métodos miembro
+  - Funciones externas con parámetro
+  - Funciones externas sin parámetro
+- 🛡️ Prevención de ejecuciones duplicadas
+- 🔄 Integración con RTC y sincronización NTP
+- 🐞 Debug detallado activable (`DebugAlarma`)
 
 ---
 
-### `bool addExternal(...)`  
-### `bool addExternal0(...)`
+## 🔧 Tipos de alarmas soportadas
 
-Variantes para funciones externas con o sin parámetros.  
-- Permiten ejecutar funciones globales desde las alarmas.
-
----
-
-### `void check()`
-
-Verifica si alguna alarma debe ejecutarse en el momento actual.  
-- Se recomienda llamar cada segundo desde el `loop()`.
+| Tipo             | Descripción                                                  |
+|------------------|--------------------------------------------------------------|
+| Horario fijo     | Día + hora + minuto exactos                                  |
+| Wildcard         | Cualquier hora (`*`) y/o minuto (`*`)                        |
+| Intervalo        | Repetición cada X minutos desde punto de anclaje             |
+| Días múltiples   | Máscara de bits para días de la semana (`DOW_*`)             |
 
 ---
 
-### `void disable(uint8_t index)`  
-### `void enable(uint8_t index)`
+## 🧩 Estructura `Alarm`
 
-Activa o desactiva una alarma específica por índice.
-
----
-
-### `void clear()`
-
-Elimina todas las alarmas registradas.
-
----
-
-### `uint8_t count()`
-
-Devuelve el número de alarmas activas.
-
----
-
-### `const Alarma* get(uint8_t index)`
-
-Acceso de solo lectura a una alarma específica.
-
----
-
-### `bool esHorarioNocturno(uint8_t hora, uint8_t minuto)`
-
-Determina si la hora está dentro del horario nocturno configurado.
-
----
-
-### `void initDefaults()`
-
-Carga las alarmas predeterminadas del sistema:
-- Misas dominicales.
-- Toques horarios y medias horas.
-- Sincronización NTP.
-- Actualización DNS.
-
----
-
-### `uint8_t mascaraDesdeDiaSemana(uint8_t diaSemana)`
-
-Convierte el día de la semana en una máscara de bits para comparación.
-
----
-
-## 🧠 Consideraciones internas
-
-- Se evita la ejecución duplicada mediante cache (`ultimoDiaAno`, `ultimoMinuto`, `ultimaEjecucion`).
-- Se limita el número de alarmas simultáneas (`MAX_ALARMAS = 16`).
-- Se integra con el módulo `Acciones` para ejecutar comportamientos concretos.
-
----
-
-## 🧪 Ejemplo de uso
+La estructura `Alarm` define cada alarma individual, incluyendo su horario, tipo de acción y mecanismos de control para evitar duplicaciones.
 
 ```cpp
-AlarmScheduler alarmas;
+struct Alarm {
+  bool habilitada;
+  uint8_t mascaraDias;
+  uint8_t hora, minuto;
+  uint16_t intervaloMin;
+  int16_t ultimoDiaAno;
+  uint8_t ultimoMinuto;
+  time_t ultimaEjecucion;
+  void (AlarmScheduler::*accion)(uint16_t);
+  void (*accionExt)(uint16_t);
+  void (*accionExt0)();
+  uint16_t parametro;
+};
+```
 
-void setup() {
-    alarmas.begin(true); // Carga alarmas por defecto
-}
+## 🧠 Clase AlarmScheduler
 
-void loop() {
-    alarmas.check();     // Verifica alarmas cada segundo
-    delay(1000);
-}
+Esta clase gestiona el conjunto de alarmas activas, verifica su activación y ejecuta las acciones correspondientes.
+
+## Métodos públicos
+
+bool begin(bool cargarPorDefecto = true);
+void check();
+uint8_t add(...);           // Añade alarma con método miembro
+uint8_t addExternal(...);   // Añade alarma con función externa con parámetro
+uint8_t addExternal0(...);  // Añade alarma con función externa sin parámetro
+void disable(uint8_t idx);
+void enable(uint8_t idx);
+void clear();
+uint8_t count() const;
+const Alarm* get(uint8_t idx) const;
+bool esHorarioNocturno() const;
+
+## Métodos privados
+
+static uint8_t mascaraDesdeDiaSemana(int diaSemana);
+void initDefaults();
+
+## 🔍 Lógica interna de ejecución (check())
+
+La función check() se ejecuta en cada ciclo del loop() principal. Verifica si alguna alarma debe activarse en función del tiempo actual y del estado del sistema.
+
+[Inicio de loop]
+   ↓
+[Obtener hora actual del RTC]
+   ↓
+[Recorrer todas las alarmas habilitadas]
+   ↓
+[Verificar coincidencia de día, hora y minuto]
+   ↓
+[Aplicar lógica de prevención de duplicados]
+   ↓
+[Ejecutar acción correspondiente]
+   ↓
+[Actualizar cache de ejecución]
+
+Se usa getLocalTime() para obtener la hora actual.
+
+Se verifica si la alarma coincide con el día (tm_wday), hora (tm_hour) y minuto (tm_min).
+
+Se evita ejecución duplicada usando ultimoDiaAno, ultimoMinuto y ultimaEjecucion.
+
+Se ejecuta la acción correspondiente según el tipo definido en la estructura Alarm.
+
+## 🧪 Ejemplo de uso
+Estas líneas añaden dos alarmas para misa dominical, ejecutando una secuencia específica:
+
+Alarmas.addExternal(DOW_DOMINGO, 11, 05, 0, &accionSecuencia, Config::States::I2CState::MISA);
+Alarmas.addExternal(DOW_DOMINGO, 11, 25, 0, &accionSecuencia, Config::States::I2CState::MISA);
+
+## 📚 Dependencias
+Archivo	Propósito técnico
+time.h	Funciones de tiempo del sistema (getLocalTime, time_t)
+Configuracion.h	Estados, constantes temporales y configuración
+Acciones.h	Funciones de acción predefinidas del sistema
+Debug.h	Sistema de logging modular (DBG_ALM_*)
+Auxiliar.h	Objeto Campanario y variables globales (implícito)
+
+## ⚠️ Limitaciones
+
+Máximo 16 alarmas simultáneas (MAX_ALARMAS)
+
+Resolución mínima: 1 minuto (no soporta segundos)
+
+Cache no persistente (se pierde en reinicios)
+
+Requiere RTC sincronizado para funcionar correctamente
+
+## 📝 Pendientes (@todo)
+
+Implementar persistencia de alarmas en EEPROM
+
+Añadir soporte para alarmas con segundos específicos
+
+Añadir prioridades para resolver conflictos
+
+Soporte para alarmas condicionales (ej. solo si hay WiFi)
+
+## 👤 Autor
+
+Julian Salas Bartolomé
+
+Versión: 2.0 (14/09/2025)
