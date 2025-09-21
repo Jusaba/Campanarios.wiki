@@ -7,6 +7,8 @@
 - [🔌 M5 Dial](M5Dial)
 
 ## 💻 Software
+  ### 💻Principal
+  - [🔔 Campanarios.ino](Campanarios.ino)
   ### 🧠 Nucleo
   - [🛎️ Campanario](Campanario)
   - [🔔 Campana](Campana)
