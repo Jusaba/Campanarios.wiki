@@ -3,9 +3,7 @@
 - [📖 Descripción general del sistema](Descripcion)
 
 ## ⚙️ Hardware
-- [🔔 Campanas y relés](Hardware/Campanas)
-- [🔥 Calefacción y control](Hardware/Calefaccion)
-- [📦 ESP32 y conexiones](Hardware/ESP32)
+- [🔌 ESP32 4 Reles](ESP32.md)
 
 ## 💻 Software
 - [🧠 Core del sistema](Software/Core)
