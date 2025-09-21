@@ -1,6 +1,6 @@
 # 🛎️ Campanario
 
-[📖 Descripción general del sistema](Descripcion)
+- [📖 Descripción general del sistema](Descripcion)
 
 ## ⚙️ Hardware
 - [🔔 Campanas y relés](Hardware/Campanas)
