@@ -7,16 +7,23 @@
 - [🔌 M5 Dial](M5Dial)
 
 ## 💻 Software
-- [🧠 Core del sistema](Software/Core)
-  - [🔔 Campana](Software/Core/Campana)
-  - [🔥 Calefaccion](Software/Core/Calefaccion)
-  - [🛎️ Campanario](Software/Core/Campanario)
-- [🌐 Comunicación](Software/Comunicacion)
-  - [📡 WebSocket](Software/Comunicacion/WebSocket)
-  - [🔗 I2C](Software/Comunicacion/I2C)
-  - [🌍 DNS dinámico](Software/Comunicacion/DNS)
-- [🧪 Módulos auxiliares](Software/Auxiliares)
-  - [🕰️ RTC](Software/Auxiliares/RTC)
+  ### 💻Principal
+  - [🔔 Campanarios.ino](Campanariosino)
+  - [🧰 Auxiliar ](Auxiliar)
+  ### 🧠 Nucleo
+  - [🛎️ Campanario](Campanario)
+  - [🔔 Campana](Campana)
+  - [🔥 Calefaccion](Calefaccion)
+  - [⏰ Alarmas](Alarmas)
+  ### 🌐 Comunicaciones
+  - [🖥️ Servidor](Servidor)
+  - [📶 Wifi](ConfiguracionWifi)
+  - [🔗 I2C](I2CServicio)
+  - [🌍 DNS dinámico](DNSServicio)
+  ### 🧭 Tiempo/Fecha/Hora
+  - [🕰️ RTC](RTC)
+
+
   - [🧰 Debug](Software/Auxiliares/Debug)
 
 ## 🌐 Interfaz Web
