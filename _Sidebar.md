@@ -8,7 +8,8 @@
 
 ## 💻 Software
   ### 💻Principal
-  - [🔔 Campanarios.ino](Campanarios.ino)
+  - [🔔 Campanarios.ino](Campanariosino)
+  - [🧰 Auxiliar ](Auxiliar)
   ### 🧠 Nucleo
   - [🛎️ Campanario](Campanario)
   - [🔔 Campana](Campana)
