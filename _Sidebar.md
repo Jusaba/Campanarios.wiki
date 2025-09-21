@@ -12,11 +12,14 @@
   - [🔔 Campana](Campana)
   - [🔥 Calefaccion](Calefaccion)
   ### 🌐 Comunicaciones
+  - [📡 Servidor](Servidor)
   - [📡 Wifi](ConfiguracionWifi)
   - [🔗 I2C](I2CServicio)
   - [🌍 DNS dinámico](DNSServicio)
-- [🧪 Módulos auxiliares](Software/Auxiliares)
-  - [🕰️ RTC](Software/Auxiliares/RTC)
+  ### 🧭 Tiempo/Fecha/Hora
+  - [🕰️ RTC](RTC)
+
+
   - [🧰 Debug](Software/Auxiliares/Debug)
 
 ## 🌐 Interfaz Web
