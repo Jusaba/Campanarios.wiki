@@ -8,13 +8,13 @@
 
 ## 💻 Software
   ### 🧠 Nucleo
+  - [🛎️ Campanario](Campanario)
   - [🔔 Campana](Campana)
   - [🔥 Calefaccion](Calefaccion)
-  - [🛎️ Campanario](Campanario)
-  ### 🌐 Comunicación
-  - [📡 WebSocket](Software/Comunicacion/WebSocket)
-  - [🔗 I2C](Software/Comunicacion/I2C)
-  - [🌍 DNS dinámico](Software/Comunicacion/DNS)
+  ### 🌐 Comunicaciones
+  - [📡 Wifi](ConfiguracionWifi)
+  - [🔗 I2C](I2CServicio)
+  - [🌍 DNS dinámico](DNSServicio)
 - [🧪 Módulos auxiliares](Software/Auxiliares)
   - [🕰️ RTC](Software/Auxiliares/RTC)
   - [🧰 Debug](Software/Auxiliares/Debug)
