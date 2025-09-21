@@ -3,7 +3,7 @@
 - [📖 Descripción general del sistema](Descripcion)
 
 ## ⚙️ Hardware
-- [🔌 ESP32 4 Reles](ESP32.md)
+- [🔌 ESP32 4 Reles](ESP32)
 
 ## 💻 Software
 - [🧠 Core del sistema](Software/Core)
