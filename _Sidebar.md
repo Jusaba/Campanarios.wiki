@@ -8,10 +8,10 @@
 
 ## 💻 Software
   ### 🧠 Nucleo
-  - [🔔 Campana](Software/Core/Campana)
-  - [🔥 Calefaccion](Software/Core/Calefaccion)
-  - [🛎️ Campanario](Software/Core/Campanario)
-- [🌐 Comunicación](Software/Comunicacion)
+  - [🔔 Campana](Campana)
+  - [🔥 Calefaccion](Calefaccion)
+  - [🛎️ Campanario](Campanario)
+  ### 🌐 Comunicación
   - [📡 WebSocket](Software/Comunicacion/WebSocket)
   - [🔗 I2C](Software/Comunicacion/I2C)
   - [🌍 DNS dinámico](Software/Comunicacion/DNS)
