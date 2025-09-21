@@ -34,6 +34,7 @@ El módulo principal se basa en un microcontrolador ESP32 que actúa como **unid
 
 - 🧭 **Mando físico I2C**: un dispositivo maestro (como un M5Dial) que envía comandos y recibe estados por comunicación I2C.
 - 🌐 **Interfaz web**: mediante WebSocket, se pueden enviar comandos desde un navegador o servidor remoto.
+
 El ESP32 interpreta los comandos recibidos, actualiza su estado interno y ejecuta las acciones correspondientes, informa a los periféricos del estado del módulo, mantiene sincronización horaria mediante NTP y puede actualizar su dominio dinámico si cambia la IP.
 
 
@@ -55,8 +56,6 @@ Misa → Secuencia litúrgica
 Fiesta → Secuencia festiva
 
 Hora → Campanadas según la hora
-
-Cuartos → 1 a 3 campanadas según el cuarto
 
 Media hora → 1 campanada intermedia
 
@@ -82,9 +81,9 @@ Estado interno trazable mediante bits de control.
 
 Integración con RTC, DNS dinámico y alarmas externas.
 
----
-
 Este sistema combina automatización, control físico y conectividad web para ofrecer una solución robusta y escalable en entornos reales.
+
+---
 
 ## 🧩 Componentes principales
 

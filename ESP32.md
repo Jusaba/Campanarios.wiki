@@ -22,7 +22,7 @@ El sistema se basa en una **placa comercial ESP32 con 4 relés**, que permite co
 
 ![Placa ESP32 con 4 relés](images/ESP32_4RELES.jpg)
 
----ss
+
 
 ## 🧷 Asignación de pines en la placa ESP32
 
@@ -36,7 +36,29 @@ El sistema se basa en una **placa comercial ESP32 con 4 relés**, que permite co
 | `GPIO21`  | SDA (I2C)                | Línea de datos del bus I2C             |
 | `GPIO22`  | SCL (I2C)                | Línea de reloj del bus I2C             |
 
+En la imagen se pueden ver el diagrama de conexion de la placa con las campnas, la calefacción y con M5Dial
+
 
 ![Conexiones](images/Conexion.jpg)
 
 ---
+
+## Programacion
+
+### IDE Arcuino
+
+Imagen con los parametros de configuracion en el IDE de Arduino
+
+![Parametros de programacion](images/Prog_ES32_4RELE_Arduino.jpg)
+
+### arduino-cli
+
+Comandos para programar la placa con arduino-cli 
+
+```bash
+
+arduino-cli compile -b esp32:esp32:esp32:PartitionScheme=minimal,UploadSpeed=115200  -e -v
+
+arduino-cli upload -p COM4  -b esp32:esp32:esp32 -i Campanarios.ino.bin
+
+```
