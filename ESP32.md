@@ -18,11 +18,10 @@ El sistema se basa en una **placa comercial ESP32 con 4 relés**, que permite co
 
 ---
 
-## 📷 Imagen de referencia
+## 📷 Imagen de la placa
 
 ![Placa ESP32 con 4 relés](images/ESP32_4RELES.jpg)
 
-![Conexiones](images/Conexiones.jpg)
 ---ss
 
 ## 🧷 Asignación de pines en la placa ESP32
@@ -37,5 +36,7 @@ El sistema se basa en una **placa comercial ESP32 con 4 relés**, que permite co
 | `GPIO21`  | SDA (I2C)                | Línea de datos del bus I2C             |
 | `GPIO22`  | SCL (I2C)                | Línea de reloj del bus I2C             |
 
+
+![Conexiones](images/Conexiones.jpg)
 
 ---
