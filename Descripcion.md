@@ -85,6 +85,25 @@ Este sistema combina automatización, control físico y conectividad web para of
 
 ---
 
+## 🧭 Funcionamiento general del sistema
+
+Al iniciar, el sistema carga en setup las variables globales, configura el bus I2C como esclavo y activa el módulo de alarmas.
+
+En cada ciclo del bucle principal (`loop`), si no se está ejecutando una secuencia de campanadas:
+
+1. Verifica si el RTC está sincronizado por NTP.
+2. Si lo está, consulta el módulo de alarmas por si debe ejecutar alguna acción temporizada.
+3. Comprueba si estamos en un intervalo de protección de campanadas (hora en punto o media hora) y actualiza el estado si ha cambiado.
+4. Si ha pasado el tiempo de chequeo de internet, verifica si hay conexión e intenta restablecerla si se ha perdido.
+5. Comprueba si hay una secuencia pendiente por I2C y la ejecuta.
+6. Comprueba si hay una secuencia pendiente por WebSocket y la ejecuta.
+7. Si se está tocando una campana, informa a los clientes conectados y actualiza el estado.
+8. Si la calefacción está encendida, comprueba el tiempo restante y la apaga automáticamente si ha expirado.
+
+> Este ciclo mantiene el sistema sincronizado, reactivo y protegido, combinando automatización horaria, control físico y conectividad remota.
+
+---
+
 ## 🧩 Componentes principales
 
 | Componente       | Rol en el sistema                                                  |
