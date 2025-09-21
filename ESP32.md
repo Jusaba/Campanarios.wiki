@@ -37,6 +37,6 @@ El sistema se basa en una **placa comercial ESP32 con 4 relés**, que permite co
 | `GPIO22`  | SCL (I2C)                | Línea de reloj del bus I2C             |
 
 
-![Conexiones](images/Conexiones.jpg)
+![Conexiones](images/Conexion.jpg)
 
 ---
