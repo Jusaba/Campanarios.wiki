@@ -13,9 +13,10 @@
   - [🛎️ Campanario](Campanario)
   - [🔔 Campana](Campana)
   - [🔥 Calefaccion](Calefaccion)
+  - [⏰ Alarmas](Alarmas)
   ### 🌐 Comunicaciones
-  - [📡 Servidor](Servidor)
-  - [📡 Wifi](ConfiguracionWifi)
+  - [🖥️ Servidor](Servidor)
+  - [📶 Wifi](ConfiguracionWifi)
   - [🔗 I2C](I2CServicio)
   - [🌍 DNS dinámico](DNSServicio)
   ### 🧭 Tiempo/Fecha/Hora
