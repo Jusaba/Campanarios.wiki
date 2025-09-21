@@ -10,6 +10,7 @@
   ### 💻Principal
   - [🔔 Campanarios.ino](Campanariosino)
   - [🧰 Auxiliar ](Auxiliar)
+  - [🛠️ Acciones ](Acciones)
   ### 🧠 Nucleo
   - [🛎️ Campanario](Campanario)
   - [🔔 Campana](Campana)
@@ -22,6 +23,7 @@
   - [🌍 DNS dinámico](DNSServicio)
   ### 🧭 Tiempo/Fecha/Hora
   - [🕰️ RTC](RTC)
+  
 
 
   - [🧰 Debug](Software/Auxiliares/Debug)
