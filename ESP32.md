@@ -22,7 +22,7 @@ El sistema se basa en una **placa comercial ESP32 con 4 relés**, que permite co
 
 ![Placa ESP32 con 4 relés](images/ESP32_4RELES.jpg)
 
-![Placa ESP32 con 4 relés](images/Cableado.jpg)
+![Conexiones](images/Conexiones.jpg)
 ---ss
 
 ## 🧷 Asignación de pines en la placa ESP32
