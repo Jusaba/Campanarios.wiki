@@ -11,9 +11,8 @@ El sistema se basa en una **placa comercial ESP32 con 4 relés**, que permite co
 - **Conectividad**: Wi-Fi 802.11 b/g/n + Bluetooth 4.2/5.x LE
 - **Relés**: 4 canales, hasta 7A a 250VAC o 30VDC
 - **Puertos**: USB-C para programación, terminales de tornillo para relés
-- **Expansión**: 12 GPIO adicionales + encabezado I2C
-- **Dimensiones**: 80 × 50 mm (similar a una tarjeta de crédito)
-- **Compatibilidad**: Programable con Arduino IDE, compatible con Tasmota
+- **Expansión**:  GPIO adicionales 
+- **Compatibilidad**: Programable con Arduino IDE, y Arduino-Cli
 
 > Esta placa permite controlar directamente las salidas físicas del sistema mediante relés, y recibir comandos tanto por Wi-Fi como por I2C.
 
@@ -21,18 +20,22 @@ El sistema se basa en una **placa comercial ESP32 con 4 relés**, que permite co
 
 ## 📷 Imagen de referencia
 
-![Placa ESP32 con 4 relés](https://www.amazon.es/Binghe-ESP32-WROOM-Alimentaci%C3%B3n-programaci%C3%B3n-DIY%EF%BC%88LC-Relay-ESP32-4R-A2%EF%BC%89/dp/B0CYSVQ8RT)
+![Placa ESP32 con 4 relés](images/ESP32_4RELES.jpg)
 
-> 📎 Fuente: [Amazon España](https://www.amazon.es/Binghe-ESP32-WROOM-Alimentaci%C3%B3n-programaci%C3%B3n-DIY%EF%BC%88LC-Relay-ESP32-4R-A2%EF%BC%89/dp/B0CYSVQ8RT)
+![Placa ESP32 con 4 relés](images/Cableado.jpg)
+---ss
+
+## 🧷 Asignación de pines en la placa ESP32
+
+| Pin ESP32 | Función asignada        | Descripción técnica                    |
+|-----------|--------------------------|----------------------------------------|
+| `GPIO26`  | Relé 1 — Campana 1       | Activa la primera campana              |
+| `GPIO25`  | Relé 2 — Campana 2       | Activa la segunda campana              |
+| `GPIO33`  | Relé 3 — Calefacción     | Controla el relé de calefacción        |
+| `GPIO32`  | Relé 4 — Libre           | Reservado para futuras extensiones     |
+| `GPIO19`  | Configuración            | Entrada para modo configuración manual |
+| `GPIO21`  | SDA (I2C)                | Línea de datos del bus I2C             |
+| `GPIO22`  | SCL (I2C)                | Línea de reloj del bus I2C             |
+
 
 ---
-
-## 🔌 Conexiones típicas
-
-- **Campanas** → conectadas a relés 1 y 2
-- **Calefacción** → conectada a relé 3
-- **Relé 4** → libre para futuras extensiones (iluminación, sensores…)
-
----
-
-¿Quieres que prepare también un esquema de conexión visual o una tabla de asignación de pines? También puedo ayudarte a documentar el cableado físico y recomendaciones de instalación.
