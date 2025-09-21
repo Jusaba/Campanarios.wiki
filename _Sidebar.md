@@ -4,6 +4,7 @@
 
 ## ⚙️ Hardware
 - [🔌 ESP32 4 Reles](ESP32)
+- [🔌 M5 Dial](M5Dial)
 
 ## 💻 Software
 - [🧠 Core del sistema](Software/Core)
