@@ -7,7 +7,7 @@
 - [🔌 M5 Dial](M5Dial)
 
 ## 💻 Software
-- [🧠 Core del sistema](Software/Core)
+- [🧠 Core del sistema]
   - [🔔 Campana](Software/Core/Campana)
   - [🔥 Calefaccion](Software/Core/Calefaccion)
   - [🛎️ Campanario](Software/Core/Campanario)
