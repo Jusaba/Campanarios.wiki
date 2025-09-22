@@ -86,6 +86,7 @@ CampanarioStates = {
   BIT_SIN_INTERNET, BIT_PROTECCION_CAMPANADAS
 }
 
+```
 ---
 
 ## 🔔 Campanas.html — Vista de activación visual
