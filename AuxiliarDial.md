@@ -159,7 +159,7 @@ Define todas las acciones disponibles en el sistema, asociando cada estado con u
 > Esta lógica permite adaptar dinámicamente el menú mostrado según el estado del sistema.
 
 
-# 🎛️ Auxiliar.h — Control de entrada y procesamiento de estados
+# 🎛️  Control de entrada y procesamiento de estados
 
 > 📍 **Funciones que gestionan la interacción del usuario con el M5Dial mediante botones y encoder.**  
 > Permiten ejecutar acciones, enviar comandos I2C y configurar la temporización de calefacción.
@@ -270,7 +270,7 @@ Define todas las acciones disponibles en el sistema, asociando cada estado con u
 - El sistema distingue entre solicitudes simples (`estado`) y compuestas (`fecha/hora/temporización`)
 - Las trazas (`DBG_I2C_PRINTF`) permiten depurar fácilmente el flujo de comunicación
 
-# 🧮 Auxiliar.h — Inicialización del sistema DialCampanario
+# 🧮  Inicialización del sistema DialCampanario
 
 > 📍 **Función que prepara todas las estructuras y variables globales al arrancar el sistema.**  
 > Garantiza que el menú, encoder, estado del campanario, display y temporizador comiencen en condiciones controladas.

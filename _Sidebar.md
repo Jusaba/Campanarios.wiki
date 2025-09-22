@@ -28,10 +28,13 @@
   - [🕰️ RTC](RTC)
   
 ## 🌐 Interfaz Web
-    - [📄 Web](Web)
+  - [📄 Web](Web)
 
 ## 🔘📲 M5DIAL
-
+   - [📄 Auxiliar](AuxiliarDial)  
+   - [🔗 I2C](I2CServicioDial)
+   - [🖥️ Display](DisplayDial)
+   - [🖼️ Imagen](ImagenDial)
 
 
 ## 🧩 Integración
