@@ -2,11 +2,14 @@
 
 - [📖 Descripción general del sistema](Descripcion)
 
-## ⚙️ Hardware
+# ⚙️ Hardware
 - [🔌 ESP32 4 Reles](ESP32)
 - [🔌 M5 Dial](M5Dial)
 
-## 💻 Software
+# 💻 Software
+
+## ESP32
+
   ### 💻Principal
   - [🔔 Campanarios.ino](Campanariosino)
   - [🧰 Auxiliar ](Auxiliar)
@@ -29,9 +32,7 @@
   - [🧰 Debug](Software/Auxiliares/Debug)
 
 ## 🌐 Interfaz Web
-- [📄 index.html](Web/index)
-- [📜 Campanas.js](Web/CampanasJS)
-- [🎨 Estilos y diseño](Web/Estilos)
+- [📄 Web](Web)
 
 ## 🧩 Integración
 - [🔗 Diagrama general](Integracion/Diagrama)
