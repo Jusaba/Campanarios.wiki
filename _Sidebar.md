@@ -27,26 +27,16 @@
   ### 🧭 Tiempo/Fecha/Hora
   - [🕰️ RTC](RTC)
   
-
-
-  - [🧰 Debug](Software/Auxiliares/Debug)
-
 ## 🌐 Interfaz Web
-- [📄 Web](Web)
+    - [📄 Web](Web)
+
+## 🔘📲 M5DIAL
+
+
 
 ## 🧩 Integración
-- [🔗 Diagrama general](Integracion/Diagrama)
-- [🧠 Bits de estado](Integracion/Estados)
-- [📡 Eventos externos](Integracion/Eventos)
-- [🛠️ Añadir nuevas secuencias](Integracion/Extensiones)
+  - [🛠️ Añadir nuevas secuencias](Integracion/Extensiones)
+  - [⏰ Añadir nuevas alarma](Integracion/Extensiones)
 
-## 📚 Documentación técnica
-- [📦 Estructuras y constantes](Documentacion/Estructuras)
-- [🧪 Ejemplos de uso](Documentacion/Ejemplos)
-- [📁 Organización del proyecto](Documentacion/Organizacion)
-
-## 🧭 Introducción rápida
-- [👋 Para nuevos colaboradores](Intro/Colaboradores)
-- [🚀 Visión general](Intro/Vision)
 
    
