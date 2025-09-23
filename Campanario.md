@@ -132,8 +132,8 @@ Campanario.TocaMisa(); // Ejecuta la secuencia de misa
 Campanario.EnciendeCalefaccion(20); // Enciende calefacción por 20 minutos
 
 int estado = Campanario.GetEstadoCampanario();
-if (estado & Config::States::BIT_MISA) {
-  Serial.println("Campanario en modo misa");
+if (estado & Config::States::BIT_SECUENCIA) {
+  Serial.println("Campanario en modo secuencia");
 }
 
 ```
@@ -157,9 +157,9 @@ El módulo `Campanario` se comunica directamente con varios componentes del sist
 
 | Bit de estado                         | Valor hexadecimal | Significado técnico                                  |
 |--------------------------------------|-------------------|------------------------------------------------------|
-| `BIT_DIFUNTOS`                       | `0x01`            | Secuencia de difuntos activa                         |
-| `BIT_MISA`                           | `0x02`            | Secuencia de misa activa                             |
-| `BIT_FIESTA`                         | `0x04`            | Secuencia de fiesta activa                           |
+| `BIT_SECUENCIA`                      | `0x01`            | Secuencia  activa                                    |
+| `BIT_LIBRE_1`                        | `0x02`            | Bit libre                                            |
+| `BIT_LIBRE_2`                        | `0x04`            | Bit libre                                            |
 | `BIT_CUARTOS`                        | `0x08`            | Toque de cuartos activo                              |
 | `BIT_HORA`                           | `0x10`            | Toque de hora o media hora activo                    |
 | `BIT_CALEFACCION`                    | `0x20`            | Calefacción encendida                                |
@@ -172,12 +172,12 @@ El módulo `Campanario` se comunica directamente con varios componentes del sist
 
 | Estado del sistema                          | Combinación de bits (`OR`)         |
 |---------------------------------------------|------------------------------------|
-| Campanario tocando misa                     | `BIT_MISA`                         |
+| Campanario tocando misa                     | `BIT_SECUENCIA`                    |
 | Campanario tocando hora con cuartos         | `BIT_HORA | BIT_CUARTOS`           |
 | Calefacción encendida                       | `BIT_CALEFACCION`                  |
 | Sin conexión a Internet                     | `BIT_SIN_INTERNET`                 |
 | Protección activa + calefacción             | `BIT_PROTECCION_CAMPANADAS | BIT_CALEFACCION` |
-| Secuencia difuntos + sin Internet           | `BIT_DIFUNTOS | BIT_SIN_INTERNET`  |
+| Secuencia difuntos + sin Internet           | `BIT_SECUENCIA | BIT_SIN_INTERNET`  |
 
 > Puedes consultar el estado actual con `GetEstadoCampanario()` y aplicar máscaras con operadores bit a bit (`&`, `|`, `~`) para verificar o modificar estados.
 
@@ -190,9 +190,9 @@ El módulo `Campanario` se comunica directamente con varios componentes del sist
 
 | Bit de estado                         | Valor hex | Función que lo activa                         | Función que lo desactiva                      |
 |--------------------------------------|-----------|-----------------------------------------------|------------------------------------------------|
-| `BIT_DIFUNTOS`                       | `0x01`    | `TocaDifuntos()`                              | `ParaSecuencia()`                              |
-| `BIT_MISA`                           | `0x02`    | `TocaMisa()`                                  | `ParaSecuencia()`                              |
-| `BIT_FIESTA`                         | `0x04`    | `TocaFiesta()`                                | `ParaSecuencia()`                              |
+| `BIT_SECUENCIA`                      | `0x01`    | `TocaDifuntos()`                              | `ParaSecuencia()`                              |
+| `BIT_SECUENCIA`                      | `0x02`    | `TocaMisa()`                                  | `ParaSecuencia()`                              |
+| `BIT_SECUENCIA`                      | `0x04`    | `TocaFiesta()`                                | `ParaSecuencia()`                              |
 | `BIT_CUARTOS`                        | `0x08`    | `TocaCuarto()`                                | `ParaSecuencia()`                              |
 | `BIT_HORA`                           | `0x10`    | `TocaHorayCuartos()`, `TocaHoraSinCuartos()` | `ParaSecuencia()`                              |
 | `BIT_CALEFACCION`                    | `0x20`    | `EnciendeCalefaccion()`                       | `ApagaCalefaccion()`                           |

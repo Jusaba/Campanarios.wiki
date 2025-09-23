@@ -15,3 +15,39 @@
 
 > Esta versión se considera estable para despliegue y documentación.  
 > Tag: `estable-sept2025`
+
+### 📅 Septiembre 2025 — Registro de secuencia activa
+
+- Para ampliar el numero de estados del sistema se sustituyen 
+
+```cpp    
+    constexpr uint8_t BIT_DIFUNTOS = 0x01;
+    constexpr uint8_t BIT_MISA     = 0x02;
+    constexpr uint8_t BIT_FIESTA   = 0x04;
+```
+
+ Por 
+```cpp    
+    constexpr uint8_t BIT_SECUENCIA = 0x01; // bit 0
+```
+
+El objetivo es liberar bits para ampliar estados, hasta ahora el DialCampanario y WebSocket trataban por igual BIT_DIFUNTOS, BIT_MISA y BIT_FIESTA por lo que se eliminan esos bitd y se deja BIT_SECUENCIA. Por si en un futuro Dial o WebSocket necesitan saber la secuencia que esta activa en el campanario, se ha definido una funcion en Campanario, GetSecuenciaActiva() que devuelve la sentencia activa segun la tabla definida en configuración.
+
+            constexpr uint8_t NINGUNA       = 0;
+            constexpr uint8_t DIFUNTOS      = 1;
+            constexpr uint8_t MISA          = 2;
+            constexpr uint8_t FIESTA        = 3;
+            constexpr uint8_t HORA          = 4;
+            constexpr uint8_t CUARTOS       = 5;
+            constexpr uint8_t PERSONALIZADA = 6;
+
+Se ha añadido comandos en I2C maestro para solicitar la secuencia active y en el excalvo para responder
+En servidor tambien se ha tenido en cuenta esta nueva funcionalidad
+
+- Se introduce SECUENCIA_ACTIVA  como nuevo comando
+- Se expone por I2C (`SECUENCIA_ACTIVA`) y WebSocket (`GET_SECUENCIA_ACTIVA`)
+- Aunque está preparado, esta funcionalidad no se utiliza aún en DialCampanario ni en la interfaz web
+- Preparado para futuras funcionalidades como visualización, protección o estadísticas
+- 
+- > Esta versión se considera estable para despliegue y documentación.  
+> Tag: `Secuencia Activa`
