@@ -38,7 +38,7 @@
 
 
 ## 🧩 Integración
-  - [🛠️ Añadir nuevas secuencias](Integracion/Extensiones)
+  - [🛠️ Añadir nuevas secuencias](NuevaSecuencia)
   - [⏰ Añadir nuevas alarma](Integracion/Extensiones)
 
 ## Versiones

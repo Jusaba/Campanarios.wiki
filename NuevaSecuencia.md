@@ -11,12 +11,10 @@ Esta guía documenta el proceso completo para incorporar una nueva secuencia al 
 |    Archivo               | Acción requerida                                                                 |
 |--------------------------|----------------------------------------------------------------------------------|
 | 📘 `Configuracion.h`     | Definir ID en `Config::Secuencias` y comando I2C en `Config::States`            |
-| 📘 `Campanario.h`        | Añadir campo privado `secuenciaActiva` y métodos `get/set`                       |
-| 📗 `Campanario.cpp`      | Crear función `ejecutarNuevaSecuencia()` y actualizar receptor I2C              |
-| 📗 `servidor.cpp`        | Añadir manejo WebSocket para `"NUEVA_SECUENCIA"` y emitir `SECUENCIA:{id}`      |
-| 📘 `I2CServicio.h`       | Declarar `I2CSolicitarSecuenciaActiva()`                                        |
-| 📗 `I2CServicio.cpp`     | Implementar `I2CSolicitarSecuenciaActiva()`                                     |
-| 📘 `Auxiliar.h`          | Añadir entrada en `OPCIONES[]` y declarar `MensajeNuevaSecuencia()`             |
+| 📘 `Campanario.h`        | Crear la nueva secuencia   y declarar la nueva funcion publica                  |
+| 📗 `Campanario.cpp`      | Crear función la funcion para toque de la nueva secuencia                       |
+| 📗 `servidor.cpp`        | Añadir en `procesaMensajeWebSocket` () la nueva secuencia                       |
+| 📘 `Auxiliar.h`          | Añadir la nueva secuencia a `EjecutaSecuencia()`                                |
 
 ### Configuracion.h
 
@@ -108,7 +106,27 @@ En la funcion procesaMensajeWebSocket() añadir la nueva secuencia
 
 ```
 
+### Auxiliar.cpp
 
+Añadir a EjecutarSecuencia() la nueva secuencia
+
+```cpp
+
+    switch (nSecuencia) {
+        case ...
+            break;
+        case Config::States::NUEVASECUENCIA:
+            Campanario.TocaNuevaSecuencia();
+            ws.textAll("REDIRECT:/Campanas.html");
+            DBG_AUX("EjecutaSecuencia -> Iniciando secuencia de NuevaSecuencia");
+            break;
+        case ...
+            break;
+    }
+
+```
+
+---
 
 ## 📁 data
 
@@ -119,7 +137,7 @@ En la funcion procesaMensajeWebSocket() añadir la nueva secuencia
 
 
 
-### 🌐 index.html
+###  index.html
 
 Añadir estilo para el nuevo boton
 
@@ -162,7 +180,7 @@ Crear la funcion para actuar con el click del boton
 
 ```
 
-### 🌐 Campana.js
+###  Campana.js
 
 Declarar el estado
 
@@ -230,21 +248,193 @@ Añadir los estados del nuevo boton,
                 }; // Bloquear funciÃ³n
             }
         }
+```
+
+---
 
 ## 📁 DialCampanario
 
 |    Archivo               | Acción requerida                                                                 |
 |--------------------------|----------------------------------------------------------------------------------|
+| 📘 `Display.h`           | Declarar `MensajeNuevaSecuencia()`                                              |
 | 📗 `Display.cpp`         | Implementar `MensajeNuevaSecuencia()` y añadir sprite a `SPRITES[]`             |
 | 📘 `Imagen.h`            | Definir array `NuevaSecuencia[]` con imagen                                     |
-| 📘 `Config::SpriteIndex` | Añadir índice `NUEVA_SECUENCIA`                                                 |
+| 📘 `Configuracion.h`     | Añadir índice `NuevaSecuencia`, incrementar el numero maximo de sprites         |
+| 📘 `Auxiliar.h`          | Añadir la nueva secuencia al menu y actualizar el numero de items               |
 
-## 📁 data
+### Display.h
 
-|    Archivo               | Acción requerida                                                                 |
-|--------------------------|----------------------------------------------------------------------------------|
-| 🌐 `index.html`          | Añadir botón `<button onclick="SelNuevaSecuencia()">Nueva Secuencia</button>`   |
-| 🌐 `campana.js`          | Añadir función `SelNuevaSecuencia()` y receptor `SECUENCIA:{id}` opcional       |
+Declarar MensjaeNuevaSecuencia()
+
+```cpp
+    // ---------------------------------------------------------------------------
+    // Funciones de mensajes de menu en pantalla
+    // ---------------------------------------------------------------------------
+    void MensajeIconoTexto(int spriteIndex, const char* texto, uint16_t colorTexto, int offsetY);            //Muestra un mensaje en pantalla con un icono y untexto
+    .
+    .
+    void MensajeNuevaSecuencia();                                                                            // Muestra el mensaje de misa en la pantalla principal
+    .
+    .
+```
+
+### Display.cpp
+
+Añadir nuevo sprite
+
+```cpp
+
+    SpriteData SPRITES[Config::Display::MAX_SPRITES] = {
+        // imagen,           nombre,             texto,        color,                        offsetY
+        .
+        .
+        {NuevaSecuencia,     "NuevaSecuencia",  "Nueva",       Config::Display::COLOR_INFO,     70},
+        .
+        .
+    }
+
+```
+El orden de este array debe corresponderse con los indices definidos en `Configuracion.h`en epartado **SpriteIndex**
+
+Implementar MensajeNuevaSecuencia()
+
+```cpp
+        void MensajeDifuntos (void)
+        {
+            .
+        }
+        void MensajeMisa (void)
+        {
+            .
+        }
+        void MensajeNuevaSecuencia (void)
+        {
+            MostrarSprite(Config::SpriteIndex::NUEVASECUENCIA);
+            DBG_DISPLAY("Display: Mensaje de NuevaSecuencia mostrado");
+        }
+```
+
+### Imagen.h
+
+Añadir la imagen correspondiente a la nueva secuncia
+
+```cpp
+
+    const uint8_t NuevaSecuncia[] PROGMEM = {
+        // imagen convertida a hex
+    }
+```
+
+Para obtener la imagen en formato c++, primero se debe coger un icono ( se puede diseñar con Copilot por ejemplo ), se redimensiona a 120x120 pixel ( se puede utilizar https://www.photopea.com/ ) y se guarda como jpg.
+
+Con la herramienta `image_to_c-master\dist\Windows\Image2cGUI.exe` se selecciona la imagen jpg redimensionada y se convierte a c++, se obtine un fichero `h`con la imagen, se copia el contenido y se incluye en la definición añadida en Imagen.h 
+
+### Cinfiguracion.h
+
+Añadir un nuevo estado en  `Config::States::I2CState` y corregir los indices afectados
+
+```cpp
+       // ==================== ESTADOS I2C ====================
+        namespace States {
+            enum I2CState : uint8_t {
+                DIFUNTOS                    = 1,
+                MISA                        = 2,
+                FIESTA                      = 3,
+                NUEVASECUENCIA              = 4,
+                STOP                        = 5,
+                .
+                .
+            }
+        }  
+```
+
+Añadir la nueva secuencia en `Secuncia`
+
+```cpp
+
+    // ==================== SECUENCIAS ====================
+    namespace Secuencia {
+        .
+        .
+        constexpr uint8_t NUEVASECUENCIA = 6;
+    }
+
+
+```
+Incrementar en 1 el numero másximo de sprites en el bloque Config::Display
+ 
+```cpp
+   
+    //Sustituit la linea
+    constexpr int MAX_SPRITES = 9;                 // Máximo número de sprites
+
+    //por
+    constexpr int MAX_SPRITES = 10;                 // Máximo número de sprites
+```
+
+Añadir un nuevo indice para el nuevo sprite
+
+```cpp
+
+    // ============================================================================
+    // INDICES - Posiciones en array de sprites
+    // ============================================================================
+    namespace SpriteIndex {
+        constexpr int STOP = 0;                         // Posición sprite Stop
+        .
+        .
+        constexpr int NUEVASECUENCIA  = 9;              // Posicion sprite NuevaSecuenia
+    }    
+
+
+```
+
+### Auxilliar.h
+
+Añadir la nueva secuencia a los menus
+
+```cpp
+
+    //Cambiar las lineas 
+
+    // ============================================================================
+    // MENÚS - Definición de los menús disponibles
+    // ============================================================================
+    const int* menuActual = nullptr; 
+    const int menu0[] = {Config::States::I2CState::DIFUNTOS, Config::States::I2CState::MISA, Config::States::I2CState::FIESTA, Config::States::I2CState::CALEFACCION_ON};
+    #define ItemsMenu0  4
+    const int menu1[] = {Config::States::I2CState::DIFUNTOS, Config::States::I2CState::MISA, Config::States::I2CState::FIESTA, Config::States::I2CState::CALEFACCION_OFF};
+    #define ItemsMenu1  4
+
+    //Añadiendo la nueva opcion
+
+   // ============================================================================
+    // MENÚS - Definición de los menús disponibles
+    // ============================================================================
+    const int* menuActual = nullptr; 
+    const int menu0[] = {Config::States::I2CState::DIFUNTOS, Config::States::I2CState::MISA, Config::States::I2CState::FIESTA, Config::States::I2CState::FNUEVASECUENCIA,Config::States::I2CState::CALEFACCION_ON};
+    #define ItemsMenu0  4
+    const int menu1[] = {Config::States::I2CState::DIFUNTOS, Config::States::I2CState::MISA, Config::States::I2CState::FIESTA, Config::States::I2CState::FNUEVASECUENCIA,Config::States::I2CState::CALEFACCION_OFF};
+    #define ItemsMenu1  4
+
+```
+
+Añadir la nueva opcion a `OPCIONES[]`
+
+```cpp
+
+    const OpcionConfig OPCIONES[] =                             // Tabla con TODAS las opciones 
+    {
+        .
+        .
+         {Config::States::I2CState::NUEVASECUENCIA,,            MensajeNuevaSecuencia,        true},  
+
+    };
+
+    #define NUM_OPCIONES (sizeof(OPCIONES)/sizeof(OpcionConfig))
+
+```
+
 
 ---
 
