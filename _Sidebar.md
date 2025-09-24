@@ -41,5 +41,5 @@
   - [🛠️ Añadir nuevas secuencias](Integracion/Extensiones)
   - [⏰ Añadir nuevas alarma](Integracion/Extensiones)
 
-
-   
+## Versiones
+   - [🏷️ Versiones](Releases)
