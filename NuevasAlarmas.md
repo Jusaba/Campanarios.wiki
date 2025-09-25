@@ -16,6 +16,8 @@ void setup() {
     ...
 }
 
+```
+
 ## 🧭 2. Registrar alarmas en setup()
 
 ### 📌 Ejemplo 1: Método miembro
@@ -23,11 +25,11 @@ void setup() {
 ```cpp
 
 alarmas.add(
-    DOW_LUNES | DOW_MIERCOLES,               // Días activos
+    DOW_LUNES | DOW_MIERCOLES,               // Días activos: Lunes y Miercoles
     8, 30,                                   // Hora y minuto
     0,                                       // Intervalo (0 si no se repite)
-    &Campanario::TocaNuevaSecuencia,         // Método miembro
-    0,                                       // Parámetro
+    &Prueba,                                 // Método miembro -->  Funcion Prueba (uint_16 nParametro) que debería estar incluida en Alrmas.cpp
+    0,                                       // Parámetro pasado a la funcion
     true                                     // Habilitada
 
 );
@@ -40,12 +42,12 @@ alarmas.add(
 ```cpp
 
 alarmas.addExternal(
-    DOW_TODOS,
-    12, 0,
-    0,
-    AccionCampanasExternas,
-    42,
-    true
+    DOW_TODOS,                            // Todos los dias
+    12, 0,                                // A las 12:00
+    0,                                    // Sin repeticion
+    AccionCampanasExternas,               // Funcion externa ( en Acciones.cpp ) AccionCampanadasExternas (uint_16 nParametro )
+    42,                                   // Parametro 
+    true                                  // Habilitada  
 );
 
 
@@ -56,15 +58,34 @@ alarmas.addExternal(
 ```cpp
 
 alarmas.addExternal0(
-    DOW_SABADO,
-    18, 15,
-    0,
-    AccionSimple,
-    true
+    DOW_SABADO,                          // Los sabados
+    18, 15,                              // A las 18:15  
+    0,                                   // Sin repeticion 
+    AccionSimple,                        // Funcion externa ( en Acciones.cpp ) AccionSimple (void)
+    true                                // Habilitada
 );
 
 
 ```
+
+### 📌 Ejemplo 4: Función externa sin parámetro con repetición
+
+```cpp
+
+alarmas.addExternal0(
+    DOW_SABADO,                          // Los sabados
+    18, 15,                              // A las 18:15  
+    15,                                  // Se repetira todos los sabados cada 15 minutos a partir de las 18:15
+    AccionSimple,                        // Funcion externa ( en Acciones.cpp ) AccionSimple (void)
+    true                                // Habilitada
+);
+
+
+
+
+```
+
+
 
 ## 🧠 Recomendaciones
 
