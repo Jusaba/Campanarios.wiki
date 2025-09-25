@@ -39,7 +39,7 @@
 
 ## 🧩 Integración
   - [🛠️ Añadir nuevas secuencias](NuevaSecuencia)
-  - [⏰ Añadir nuevas alarma](Integracion/Extensiones)
+  - [⏰ Añadir nuevas alarma](NuevasAlarmas)
 
 ## Versiones
    - [🏷️ Versiones](Releases)
