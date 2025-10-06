@@ -51,3 +51,18 @@ En servidor tambien se ha tenido en cuenta esta nueva funcionalidad
 - 
 - > Esta versión se considera estable para despliegue y documentación.  
 > Tag: `Secuencia Activa`
+
+## 📦 estable-oct2025
+**Fecha:** Fecha: 6 de octubre de 2025 Tipo: 
+**Tipo** Versión estable con nuevas funcionalidades web y soporte multilenguaje
+
+### ✅ Cambios incluidos
+- 🔔 Incorporación de alarmas personalizadas gestionables vía interfaz web
+- 🧩 Modificaciones en Alarmas.h, Alarmas.cpp, Servidor.h y Servidor.cpp para soportar lógica de alarmas personalizadas
+- 🌐 Actualización de los archivos HTML, CSS y JavaScript para permitir la creación, edición y eliminación de alarmas desde el navegador
+- 🈯 Añadido sistema de cambio de idioma en la interfaz web
+- 📡 Sincronización de alarmas personalizadas con el servidor mediante WebSocket
+- 🧪 Validación de entradas y persistencia de configuración en el backend
+
+> Esta versión amplía significativamente las capacidades de interacción desde la web, y sienta las bases para futuras extensiones de configuracion. 
+> Tag: estable-oct2025
