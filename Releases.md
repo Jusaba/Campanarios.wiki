@@ -1,5 +1,44 @@
 # 🏷️ Releases — Historial de versiones
 
+## 📦 v1.3.3 — Diciembre 2025
+
+**Fecha:** Diciembre 2025
+**Tipo:** Versión estable con notificaciones Telegram y actualización OTA
+
+### ✅ Cambios incluidos
+
+- 📡 **Sistema OTA**: Actualización remota del firmware desde GitHub Releases
+  - Descarga automática de firmware y SPIFFS
+  - Auto-update configurable (cada 24 horas)
+  - Verificación de versiones (evita downgrades)
+  - Actualización asíncrona (no bloquea WebSocket)
+
+- 📱 **Notificaciones Telegram**: Sistema de alertas push
+  - Notificación de arranque del sistema
+  - Alertas de secuencias ejecutadas (Misa, Difuntos, Fiesta)
+  - Avisos de calefacción On/Off
+  - Notificación de reconexión a Internet
+  - Alertas de sincronización NTP y actualización DNS
+  - Flags configurables vía interfaz web
+
+- 🐞 **Sistema de Debug centralizado**
+  - Macros modulares por componente
+  - Activación/desactivación por módulo
+  - Clase DebugHelper con utilidades
+
+- ⚙️ **Configuración unificada**
+  - Namespace `Config` con sub-namespaces organizados
+  - Migración de #defines a constexpr
+  - Variables dinámicas configurables vía web
+
+- 📄 **Carga de secuencias desde JSON**
+  - Archivo Secuencias.json en SPIFFS
+  - Secuencias personalizables sin recompilar
+
+> Tag: `v1.3.3`
+
+---
+
 ## 📦 estable-sept2025
 
 **Fecha:** 22 de septiembre de 2025  

@@ -14,6 +14,9 @@
 - 📡 Recepción de comandos por WebSocket desde frontend web.
 - ⏰ Ejecución automática de toques según alarmas programadas.
 - 🔥 Control de calefacción con temporización y apagado automático.
+- 📱 Notificaciones push a Telegram (arranque, secuencias, calefacción).
+- 📡 Actualización OTA desde GitHub Releases.
+- 📄 Carga de secuencias desde archivo JSON (SPIFFS).
 
 ---
 
@@ -39,14 +42,20 @@ void setup() {
   // Carga configuración WiFi
   // Inicializa I2C esclavo
   // Crea objetos CAMPANA y CALEFACCION
+  // Carga secuencias desde JSON (SPIFFS)
   // Arranca servidor web
+  // Inicializa servicio OTA
   // Carga alarmas programadas
+  // Inicializa servicio Telegram
+  // Envía notificación de arranque
 }
 
 void loop() {
   // Verifica si hay secuencia activa
   // Ejecuta alarmas si RTC está sincronizado
+  // Actualiza estado de protección de campanadas
   // Comprueba conexión a Internet
+  // Comprueba actualizaciones OTA automáticas
   // Ejecuta secuencias por I2C o WebSocket
   // Controla temporización de calefacción
   // Envía estado de campanadas
@@ -64,21 +73,23 @@ void loop() {
 
 ## 📚 Dependencias principales
 
-| Archivo             | Propósito técnico                                      |
-|---------------------|--------------------------------------------------------|
-| `Campana.h`         | Control de relés para las campanas                     |
-| `Calefaccion.h`     | Gestión de la calefacción y temporización              |
-| `RTC.h`             | Sincronización horaria mediante NTP                    |
-| `I2CServicio.h`     | Comunicación I2C como esclavo                          |
-| `Servidor.h`        | Servidor web asíncrono y gestión de WebSocket          |
-| `Alarmas.h`         | Programación de eventos automáticos                    |
-| `Acciones.h`        | Ejecución de secuencias y lógica de respuesta          |
-| `Configuracion.h`   | Definición de pines, estados y parámetros del sistema  |
-| `ModoAp.h`          | Activación del portal cautivo en modo configuración    |
-| `ConexionWifi.h`    | Carga y conexión a red WiFi                            |
-| `DNSServicio.h`     | Redirección DNS para el portal cautivo                 |
-| `Auxiliar.h`        | Funciones de utilidad y soporte general                |
-| `Debug.h`           | Macros y funciones para trazas de depuración           |
+| Archivo              | Propósito técnico                                      |
+|----------------------|--------------------------------------------------------|
+| `Campana.h`          | Control de relés para las campanas                     |
+| `Calefaccion.h`      | Gestión de la calefacción y temporización              |
+| `RTC.h`              | Sincronización horaria mediante NTP                    |
+| `I2CServicio.h`      | Comunicación I2C como esclavo                          |
+| `Servidor.h`         | Servidor web asíncrono y gestión de WebSocket          |
+| `Alarmas.h`          | Programación de eventos automáticos                    |
+| `Acciones.h`         | Ejecución de secuencias y lógica de respuesta          |
+| `Configuracion.h`    | Definición de pines, estados y parámetros del sistema  |
+| `ModoAp.h`           | Activación del portal cautivo en modo configuración    |
+| `ConexionWifi.h`     | Carga y conexión a red WiFi                            |
+| `DNSServicio.h`      | Redirección DNS para el portal cautivo                 |
+| `Auxiliar.h`         | Funciones de utilidad y soporte general                |
+| `Debug.h`            | Macros y funciones para trazas de depuración           |
+| `OTAServicio.h`      | Actualización remota del firmware desde GitHub         |
+| `TelegramServicio.h` | Notificaciones push a Telegram                         |
 
 ✅ Resumen
 Este módulo es el corazón del sistema. Recibe comandos por I2C y WebSocket, ejecuta secuencias programadas y controla periféricos como campanas y calefacción. Su diseño modular permite extender funcionalidades fácilmente y adaptarse a distintos entornos de instalación.

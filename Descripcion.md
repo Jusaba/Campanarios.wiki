@@ -106,17 +106,19 @@ En cada ciclo del bucle principal (`loop`), si no se está ejecutando una secuen
 
 ## 🧩 Componentes principales
 
-| Componente       | Rol en el sistema                                                  |
-|------------------|---------------------------------------------------------------------|
-| `Campanario`     | Núcleo del sistema: coordina campanas, secuencias y calefacción     |
-| `Campana`        | Control físico de cada campana mediante salidas digitales           |
-| `Calefaccion`    | Activación temporizada de calefacción del campanario                |
-| `RTC`            | Proporciona hora actual para toques y temporización                 |
-| `Servidor`       | Recibe comandos por WebSocket y los traduce en acciones             |
-| `I2CServicio`    | Permite enviar ordenes y consultar estado desde otros dispositivos  |
-| `DNSServicio`    | Actualiza el dominio dinámico si cambia la IP local                 |
-| `Configuracion`  | Define constantes, flags y parámetros compartidos                  |
-| `Debug`          | Condiciona y automatiza los logs de los distintos módulos           |
+| Componente         | Rol en el sistema                                                  |
+|--------------------|---------------------------------------------------------------------|
+| `Campanario`       | Núcleo del sistema: coordina campanas, secuencias y calefacción     |
+| `Campana`          | Control físico de cada campana mediante salidas digitales           |
+| `Calefaccion`      | Activación temporizada de calefacción del campanario                |
+| `RTC`              | Proporciona hora actual para toques y temporización                 |
+| `Servidor`         | Recibe comandos por WebSocket y los traduce en acciones             |
+| `I2CServicio`      | Permite enviar ordenes y consultar estado desde otros dispositivos  |
+| `DNSServicio`      | Actualiza el dominio dinámico si cambia la IP local                 |
+| `Configuracion`    | Define constantes, flags y parámetros compartidos                  |
+| `Debug`            | Condiciona y automatiza los logs de los distintos módulos           |
+| `OTAServicio`      | Actualización remota del firmware desde GitHub Releases             |
+| `TelegramServicio` | Notificaciones push a Telegram sobre eventos del sistema            |
 
 
 ## 👤 Autor

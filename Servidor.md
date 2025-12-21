@@ -118,6 +118,13 @@ Este módulo inicia el servidor web en el puerto 80, configura rutas protegidas 
 | `"GET_IDIOMA"`           | **Obtiene idioma actual configurado**                |
 | `"GET_CONFIG"`           | **Obtiene configuración completa JSON**              |
 
+### **📡 Comandos OTA**
+| Comando                  | Acción ejecutada                                     |
+|--------------------------|------------------------------------------------------|
+| `"CHECK_OTA"`            | Comprueba si hay actualizaciones disponibles         |
+| `"UPDATE_OTA"`           | Inicia actualización completa del firmware           |
+| `"GET_VERSION"`          | Devuelve versión actual del firmware                 |
+
 ---
 
 ## 🔧 **Estructura de datos para alarmas**
@@ -264,13 +271,13 @@ El módulo Servidor permite controlar el sistema de campanario desde una interfa
 
 Julian Salas Bartolomé
 
-**Versión: 3.1 (06/01/2025)**
+**Versión: 1.3.3 (Diciembre 2025)**
 
 ---
 
 ### 📝 Registro de versiones
 
 - **v1.0** - Servidor básico HTTP
-- **v2.0** - WebSocket y integración con CAMPANARIO  
+- **v2.0** - WebSocket y integración con CAMPANARIO
 - **v3.0** - SPIFFS, verificación Internet y debug avanzado
-- **v3.1** - **Sistema completo de alarmas personalizables y configuración multiidioma**
+- **v3.1** - Sistema completo de alarmas personalizables y configuración multiidioma

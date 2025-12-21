@@ -79,7 +79,7 @@ Incluir el metodo para el toque de la nueva secuencia
         DBG_CAM("Tocando campanas para NuevaSecuencia...");
         DBG_CAM_PRINT ("numPasosDifuntos: ");
         DBG_CAM(numPasosNUEVASECUENCIA);
-        this->_GeneraraCampanadas(secuenciaNUEVASECUENCIA, numPasosNUEVASECUENCIAntos);       // Genera la secuencia plana de campanadas para NUEVASECUENCIA
+        this->_GeneraraCampanadas(secuenciaNUEVASECUENCIA, numPasosNUEVASECUENCIA);       // Genera la secuencia plana de campanadas para NUEVASECUENCIA
         this->IniciarSecuenciaCampanadas();                                         // Inicia la secuencia de toque de campanadas
         this->_nEstadoCampanario |= Config::States::BIT_SECUENCIA;                  // Marca el estado del campanario como tocando NUEVASEUUENCIA
     }
@@ -239,9 +239,9 @@ Añadir los estados del nuevo boton,
                 botonNuevaSecuencia.style.pointerEvents = "none"; // Previene cualquier interacciÃ³n
                 botonNuevaSecuencia.style.backgroundColor = "#888"; // Color gris
                 botonNuevaSecuencia.style.webkitTouchCallout = "none";
-                botonbotonNuevaSecuenciaFiesta.style.webkitUserSelect = "none";
-                botonNuevaSecuencia.title = "Campanadas protegidas - No disponible durante perÃ­odo de toque";
-                botonbotonNuevaSecuenciaFiesta.onclick = function(e) {
+                botonNuevaSecuencia.style.webkitUserSelect = "none";
+                botonNuevaSecuencia.title = "Campanadas protegidas - No disponible durante período de toque";
+                botonNuevaSecuencia.onclick = function(e) {
                     e.preventDefault();
                     e.stopPropagation();
                     return false;

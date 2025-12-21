@@ -190,11 +190,9 @@ El módulo `Campanario` se comunica directamente con varios componentes del sist
 
 | Bit de estado                         | Valor hex | Función que lo activa                         | Función que lo desactiva                      |
 |--------------------------------------|-----------|-----------------------------------------------|------------------------------------------------|
-| `BIT_SECUENCIA`                      | `0x01`    | `TocaDifuntos()`                              | `ParaSecuencia()`                              |
-| `BIT_SECUENCIA`                      | `0x02`    | `TocaMisa()`                                  | `ParaSecuencia()`                              |
-| `BIT_SECUENCIA`                      | `0x04`    | `TocaFiesta()`                                | `ParaSecuencia()`                              |
-| `BIT_CUARTOS`                        | `0x08`    | `TocaCuarto()`                                | `ParaSecuencia()`                              |
-| `BIT_HORA`                           | `0x10`    | `TocaHorayCuartos()`, `TocaHoraSinCuartos()` | `ParaSecuencia()`                              |
+| `BIT_SECUENCIA`                      | `0x01`    | `TocaDifuntos()`, `TocaMisa()`, `TocaFiesta()`| `ParaSecuencia()`                              |
+| `BIT_CUARTOS`                        | `0x10`    | `TocaCuarto()`                                | `ParaSecuencia()`                              |
+| `BIT_HORA`                           | `0x08`    | `TocaHorayCuartos()`, `TocaHoraSinCuartos()`  | `ParaSecuencia()`                              |
 | `BIT_CALEFACCION`                    | `0x20`    | `EnciendeCalefaccion()`                       | `ApagaCalefaccion()`                           |
 | `BIT_SIN_INTERNET`                   | `0x40`    | `ClearInternetConectado()`                    | `SetInternetConectado()`                       |
 | `BIT_PROTECCION_CAMPANADAS`          | `0x80`    | `SetProteccionCampanadas()`                   | `ClearProteccionCampanadas()`                  |
@@ -248,64 +246,11 @@ El módulo `Campanario` se comunica directamente con varios componentes del sist
 | `SetProteccionCampanadas()`         | Activación de protección                         | Sistema / lógica interna   |
 | `ClearProteccionCampanadas()`       | Desactivación de protección                      | Sistema / lógica interna   |
 
-## 🛠️ Cómo añadir nuevas secuencias de campanadas
+## 🛠️ Extensión
 
-## 🛠️ Añadir nuevas secuencias de campanadas
+Para añadir nuevas secuencias de campanadas, consulta la guía completa en [Añadir nuevas secuencias](NuevaSecuencia).
 
-Para añadir una nueva secuencia (por ejemplo, `"Procesión"`), sigue estos pasos:
-
-### 1. Definir la secuencia en `Campanario.h`
-
-```cpp
-const PasoSecuencia secuenciaProcesion[] PROGMEM = {
-    {0, 2, 1000},
-    {1, 1, 1500},
-    {0, 3, 800},
-    {1, 2, 1200}
-};
-const int numPasosProcesion = sizeof(secuenciaProcesion) / sizeof(PasoSecuencia);
-```
-
-### 2. Añadir función pública en Campanario.h
-
-```cpp
-
-void TocaProcesion(void); //!< Ejecuta la secuencia de procesión
-
-```
-
-### 3. Implementar la función en Campanario.cpp
-
-```cpp
-void CAMPANARIO::TocaProcesion(void) {
-    DBG_CAM("Tocando campanas para procesión...");
-    DBG_CAM_PRINT("numPasosProcesion: ");
-    DBG_CAM(numPasosProcesion);
-    this->_GeneraraCampanadas(secuenciaProcesion, numPasosProcesion);
-    this->IniciarSecuenciaCampanadas();
-    this->_nEstadoCampanario |= Config::States::BIT_PROCESION; // Si defines un nuevo bit
-}
-
-```
-### 4. (Opcional) Añadir nuevo bit en Configuracion.h
-
-
-```cpp
-
-#define BIT_PROCESION 0x100 //!< Nuevo bit para estado de procesión
-
-
-```
-### 5. Integrar en WebSocket o alarmas
-
-```cpp
-
-if (comando == "Procesion") {
-    Campanario.TocaProcesion();
-}
-
-```
-
+---
 
 ## ✅ Resumen
 
@@ -317,4 +262,4 @@ El módulo Campanario es el núcleo funcional del sistema, coordinando campanas,
 
 Julian Salas Bartolomé
 
-Versión: 2.0 (14/09/2025)
+**Versión: 1.3.3 (Diciembre 2025)**

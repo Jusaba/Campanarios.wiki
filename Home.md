@@ -15,4 +15,4 @@ Para empezar, visita la [descripcion general del sistema](Descripcion)
 
 Julian Salas Bartolomé
 
-Versión: 2.0 (14/09/2025)
+Versión: 1.3.3 (Diciembre 2025)

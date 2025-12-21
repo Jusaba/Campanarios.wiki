@@ -24,8 +24,13 @@
   - [📶 Wifi](ConfiguracionWifi)
   - [🔗 I2C](I2CServicio)
   - [🌍 DNS dinámico](DNSServicio)
+  - [📡 OTA](OTAServicio)
+  - [📱 Telegram](TelegramServicio)
   ### 🧭 Tiempo/Fecha/Hora
   - [🕰️ RTC](RTC)
+  ### ⚙️ Configuración
+  - [🔧 Configuración](ConfiguracionNamespace)
+  - [🐞 Debug](Debug)
   
 ## 🌐 Interfaz Web
   - [📄 Web](Web)

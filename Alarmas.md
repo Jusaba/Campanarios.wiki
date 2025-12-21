@@ -369,7 +369,7 @@ El sistema de alarmas permite programar acciones automáticas en horarios espec�
 
 Julian Salas Bartolomé
 
-**Versión: 2.1 (06/01/2025)**
+**Versión: 1.3.3 (Diciembre 2025)**
 
 ---
 
